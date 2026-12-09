@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER NOIR — Premium Minimalist Men's Fashion</title>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --noir-black: #0B0D12;
+            --crisp-white: #FFFFFF;
+            --cool-gray-bg: #F4F5F7;
+            --cool-gray-border: #E2E5EA;
+            --muted-gray: #6B7280;
+            --deep-navy: #0F1E36;
+            --deep-navy-hover: #182F54;
+            --shadow-card: 0 10px 28px -8px rgba(11, 13, 18, 0.08);
+            --shadow-card-hover: 0 22px 45px -10px rgba(15, 30, 54, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--crisp-white);
+            color: var(--noir-black);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand-font {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cool-gray-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9CA3AF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--deep-navy);
+        }
+
+        /* Preloader */
+        #atelierPreloader {
+            position: fixed;
+            inset: 0;
+            background-color: var(--noir-black);
+            color: var(--crisp-white);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        #atelierPreloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-ring {
+            width: 52px;
+            height: 52px;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-top-color: var(--crisp-white);
+            border-radius: 50%;
+            animation: spinSlow 0.9s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Top Bar & Sticky Navbar */
+        .top-announcement {
+            background-color: var(--noir-black);
+            color: #D1D5DB;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+
+        .navbar-noir {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--cool-gray-border);
+            transition: all 0.25s ease;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--noir-black);
+        }
+
+        .brand-monogram {
+            width: 40px;
+            height: 40px;
+            background-color: var(--noir-black);
+            color: var(--crisp-white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            border-radius: 8px;
+            border: 1px solid var(--deep-navy);
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .brand-mark:hover .brand-monogram {
+            background-color: var(--deep-navy);
+            transform: translateY(-1px);
+        }
+
+        .nav-search-box {
+            position: relative;
+            width: 100%;
+            max-width: 310px;
+        }
+
+        .nav-search-input {
+            background-color: var(--cool-gray-bg);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 0.48rem 0.9rem 0.48rem 2.35rem;
+            font-size: 0.86rem;
+            color: var(--noir-black);
+            transition: all 0.2s ease;
+        }
+
+        .nav-search-input:focus {
+            background-color: var(--crisp-white);
+            border-color: var(--deep-navy);
+            box-shadow: 0 0 0 3px rgba(15, 30, 54, 0.09);
+            outline: none;
+        }
+
+        .nav-search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted-gray);
+            font-size: 0.9rem;
+        }
+
+        .icon-action-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--cool-gray-border);
+            background-color: var(--crisp-white);
+            color: var(--noir-black);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .icon-action-btn:hover {
+            border-color: var(--deep-navy);
+            background-color: var(--cool-gray-bg);
+            color: var(--deep-navy);
+        }
+
+        .count-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background-color: var(--deep-navy);
+            color: var(--crisp-white);
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--crisp-white);
+        }
+
+        /* Hero Slider & Parallax */
+        .hero-slide-frame {
+            position: relative;
+            height: 76vh;
+            min-height: 520px;
+            max-height: 740px;
+            overflow: hidden;
+            background-color: var(--noir-black);
+        }
+
+        .hero-parallax-bg {
+            position: absolute;
+            inset: -12% 0;
+            background-size: cover;
+            background-position: center 22%;
+            transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.04);
+            transition: transform 0.08s linear;
+            will-change: transform;
+        }
+
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(11, 13, 18, 0.88) 0%, rgba(15, 30, 54, 0.65) 52%, rgba(11, 13, 18, 0.28) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--crisp-white);
+            max-width: 640px;
+        }
+
+        .btn-noir-primary {
+            background-color: var(--deep-navy);
+            color: var(--crisp-white);
+            border: 1px solid var(--deep-navy);
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.68rem 1.45rem;
+            transition: all 0.22s ease;
+        }
+
+        .btn-noir-primary:hover {
+            background-color: var(--noir-black);
+            border-color: var(--noir-black);
+            color: var(--crisp-white);
+            transform: translateY(-1px);
+        }
+
+        .btn-noir-light {
+            background-color: var(--crisp-white);
+            color: var(--noir-black);
+            border: 1px solid var(--crisp-white);
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.68rem 1.45rem;
+            transition: all 0.22s ease;
+        }
+
+        .btn-noir-light:hover {
+            background-color: var(--cool-gray-bg);
+            color: var(--deep-navy);
+            transform: translateY(-1px);
+        }
+
+        .btn-noir-outline {
+            background-color: transparent;
+            color: var(--noir-black);
+            border: 1px solid var(--cool-gray-border);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-noir-outline:hover {
+            border-color: var(--deep-navy);
+            color: var(--deep-navy);
+            background-color: var(--cool-gray-bg);
+        }
+
+        /* Editorial Campaign Banners */
+        .campaign-banner {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            min-height: 290px;
+            display: flex;
+            align-items: flex-end;
+            color: var(--crisp-white);
+            border: 1px solid var(--cool-gray-border);
+        }
+
+        .campaign-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.55s ease;
+        }
+
+        .campaign-banner:hover img {
+            transform: scale(1.05);
+        }
+
+        .campaign-banner-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(180deg, rgba(11, 13, 18, 0.08) 0%, rgba(11, 13, 18, 0.86) 100%);
+        }
+
+        /* Category Filter Pills */
+        .category-bar {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.35rem;
+            scrollbar-width: none;
+        }
+
+        .category-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            background-color: var(--cool-gray-bg);
+            color: var(--noir-black);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 0.52rem 1rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cat-pill:hover {
+            border-color: var(--deep-navy);
+            color: var(--deep-navy);
+            background-color: var(--crisp-white);
+        }
+
+        .cat-pill.active {
+            background-color: var(--deep-navy);
+            color: var(--crisp-white);
+            border-color: var(--deep-navy);
+        }
+
+        /* 3D Tilt Product Card */
+        .product-card-3d {
+            background-color: var(--crisp-white);
+            border: 1px solid var(--cool-gray-border);
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.22s ease, box-shadow 0.28s ease, border-color 0.25s ease;
+        }
+
+        .product-card-3d:hover {
+            box-shadow: var(--shadow-card-hover);
+            border-color: #C7CED9;
+        }
+
+        .product-media-wrap {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            background-color: var(--cool-gray-bg);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-media-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            transition: transform 0.45s ease;
+        }
+
+        .product-card-3d:hover .product-media-wrap img {
+            transform: scale(1.04);
+        }
+
+        .badge-sale {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--deep-navy);
+            color: var(--crisp-white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 4px 9px;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .btn-fav-float {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--cool-gray-border);
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--noir-black);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.2s ease;
+        }
+
+        .btn-fav-float:hover,
+        .btn-fav-float.active {
+            background-color: var(--noir-black);
+            color: var(--crisp-white);
+            border-color: var(--noir-black);
+        }
+
+        /* Color Swatches & Size Pills */
+        .color-swatch {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid rgba(11, 13, 18, 0.22);
+            cursor: pointer;
+            padding: 0;
+            position: relative;
+            transition: transform 0.15s ease;
+        }
+
+        .color-swatch.active {
+            box-shadow: 0 0 0 2px var(--crisp-white), 0 0 0 3.5px var(--deep-navy);
+            transform: scale(1.08);
+        }
+
+        .size-chip {
+            border: 1px solid var(--cool-gray-border);
+            background-color: var(--crisp-white);
+            color: var(--noir-black);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .size-chip:hover {
+            border-color: var(--deep-navy);
+        }
+
+        .size-chip.active {
+            background-color: var(--noir-black);
+            color: var(--crisp-white);
+            border-color: var(--noir-black);
+        }
+
+        /* Outfit Set Card */
+        .outfit-card {
+            background-color: var(--crisp-white);
+            border: 1px solid var(--cool-gray-border);
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .outfit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        /* Brand Strip & Review Cards */
+        .brand-tile {
+            background-color: var(--crisp-white);
+            border: 1px solid var(--cool-gray-border);
+            border-radius: 10px;
+            padding: 1.15rem 1rem;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            font-size: 0.88rem;
+            color: var(--deep-navy);
+            transition: all 0.2s ease;
+        }
+
+        .brand-tile:hover {
+            border-color: var(--noir-black);
+            background-color: var(--cool-gray-bg);
+        }
+
+        .review-card {
+            background-color: var(--crisp-white);
+            border: 1px solid var(--cool-gray-border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Scroll Reveal */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Drawers & Modals */
+        .offcanvas.noir-drawer {
+            border-left: 1px solid var(--cool-gray-border);
+            background-color: var(--crisp-white);
+        }
+
+        .modal-content {
+            border-radius: 14px;
+            border: 1px solid var(--cool-gray-border);
+            overflow: hidden;
+        }
+
+        .tg-log-box {
+            background-color: var(--noir-black);
+            color: #93C5FD;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            border-radius: 10px;
+            padding: 1rem;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-slide-frame {
+                height: 68vh;
+                min-height: 440px;
+            }
+            .product-card-3d:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. PRELOADER -->
+    <div id="atelierPreloader">
+        <div class="brand-font fw-bold fs-4 tracking-wider mb-3">ATELIER NOIR</div>
+        <div class="preloader-ring mb-3"></div>
+        <div class="small text-secondary text-uppercase" style="letter-spacing: 0.14em;">Menswear Archive</div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="top-announcement py-1.5 px-3">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span data-i18n="top_shipping">500 000 so‘mdan yuqori xaridlarga yetkazib berish BEPUL • Standart yetkazish: 35 000 so‘m</span>
+            <span class="d-none d-md-inline" data-i18n="top_atelier">Toshkent • Samarqand • Xalqaro ekspress yetkazish</span>
+        </div>
+    </div>
+
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-noir sticky-top py-2.5">
+        <div class="container">
+            <a class="brand-mark" href="#topHero" onclick="resetCatalogFilters();">
+                <span class="brand-monogram brand-font">AN</span>
+                <div>
+                    <div class="brand-font fw-extrabold fs-5 lh-1">ATELIER NOIR</div>
+                    <small class="text-muted" style="font-size: 0.68rem; letter-spacing: 0.12em;" data-i18n="brand_tag">MEN'S ATELIER</small>
+                </div>
+            </a>
+
+            <!-- Mobile Cart + Toggler -->
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                <button class="icon-action-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Cart">
+                    <i class="bi bi-bag"></i>
+                    <span class="count-badge cart-badge-count">0</span>
+                </button>
+                <button class="navbar-toggler border-0 shadow-none px-1" type="button" data-bs-toggle="collapse" data-bs-target="#noirNavbarContent" aria-label="Toggle navigation">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse mt-3 mt-lg-0" id="noirNavbarContent">
+                <ul class="navbar-nav me-lg-3 mb-2 mb-lg-0 gap-lg-1 small fw-semibold">
+                    <li class="nav-item"><a class="nav-link px-2" href="#catalogSection" data-i18n="nav_collection">Kolleksiya</a></li>
+                    <li class="nav-item"><a class="nav-link px-2" href="#outfitsSection" data-i18n="nav_outfits">Komplektlar</a></li>
+                    <li class="nav-item"><a class="nav-link px-2" href="#brandsSection" data-i18n="nav_brands">Brendlar</a></li>
+                    <li class="nav-item"><a class="nav-link px-2" href="#faqSection" data-i18n="nav_faq">FAQ</a></li>
+                </ul>
+
+                <!-- Search Input -->
+                <div class="nav-search-box me-lg-auto my-2 my-lg-0">
+                    <i class="bi bi-search nav-search-icon"></i>
+                    <input type="text" id="navbarSearchInput" class="form-control nav-search-input" data-i18n-placeholder="search_ph" placeholder="Kiyim, brend yoki SKU qidiring...">
+                </div>
+
+                <!-- Right Action Controls -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
+                    <!-- Language Switcher -->
+                    <div class="dropdown">
+                        <button class="btn btn-noir-outline btn-sm px-2.5 py-2 dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-translate me-1"></i><span id="activeLangText">O'Z</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item small fw-medium" href="#" onclick="setLanguage('uz'); return false;">O‘zbekcha (O‘Z)</a></li>
+                            <li><a class="dropdown-item small fw-medium" href="#" onclick="setLanguage('ru'); return false;">Русский (RU)</a></li>
+                            <li><a class="dropdown-item small fw-medium" href="#" onclick="setLanguage('en'); return false;">English (EN)</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Wishlist Button -->
+                    <button class="icon-action-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" onclick="renderWishlistDrawer();" title="Sevimlilar">
+                        <i class="bi bi-heart"></i>
+                        <span class="count-badge wishlist-badge-count">0</span>
+                    </button>
+
+                    <!-- Account & Order History Modal Button -->
+                    <button class="icon-action-btn" type="button" data-bs-toggle="modal" data-bs-target="#accountModal" onclick="renderAccountOrders();" title="Shaxsiy kabinet">
+                        <i class="bi bi-person"></i>
+                    </button>
+
+                    <!-- Admin Panel Modal Button -->
+                    <button class="btn btn-noir-outline btn-sm px-3 py-2 fw-semibold" type="button" data-bs-toggle="modal" data-bs-target="#adminModal" onclick="openAdminDashboard();">
+                        <i class="bi bi-sliders2 me-1"></i><span data-i18n="admin_btn">Admin</span>
+                    </button>
+
+                    <!-- Desktop Cart Drawer Button -->
+                    <button class="btn btn-noir-primary btn-sm px-3 py-2 d-none d-lg-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+                        <i class="bi bi-bag"></i>
+                        <span data-i18n="cart_btn">Savatcha</span>
+                        <span class="badge bg-white text-dark rounded-pill cart-badge-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. FULL-BLEED HERO SLIDER WITH PARALLAX -->
+    <header id="topHero" class="position-relative">
+        <div id="noirHeroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#noirHeroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#noirHeroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#noirHeroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide-frame d-flex align-items-center">
+                        <div class="hero-parallax-bg" data-img-key="hero1"></div>
+                        <div class="hero-scrim"></div>
+                        <div class="container hero-content">
+                            <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase" style="background-color: rgba(255,255,255,0.14); letter-spacing: 0.1em; font-size: 0.72rem;" data-i18n="hero1_kicker">Kuz / Qish • Arxitektura Uslubi</span>
+                            <h1 class="display-4 fw-extrabold mb-3" data-i18n="hero1_title">Minimalistik Erkaklar Garderobi</h1>
+                            <p class="lead text-light opacity-85 mb-4" data-i18n="hero1_sub">To‘q ko‘k, qora va oq ranglar uyg‘unligidagi kostyumlar, jun paltolar va kundalik premium kiyimlar.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="#catalogSection" class="btn btn-noir-light" data-i18n="hero_cta_shop">Kolleksiyani ko‘rish</a>
+                                <a href="#outfitsSection" class="btn btn-outline-light rounded-3 px-4 py-2.5 fw-semibold" data-i18n="hero_cta_outfits">Tayyor komplektlar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide-frame d-flex align-items-center">
+                        <div class="hero-parallax-bg" data-img-key="hero2"></div>
+                        <div class="hero-scrim"></div>
+                        <div class="container hero-content">
+                            <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase" style="background-color: rgba(15,30,54,0.85); border: 1px solid rgba(255,255,255,0.22); letter-spacing: 0.1em; font-size: 0.72rem;" data-i18n="hero2_kicker">Tailoring & Evening</span>
+                            <h1 class="display-4 fw-extrabold mb-3" data-i18n="hero2_title">Aniq Bichimli Kostyumlar va Ko‘ylaklar</h1>
+                            <p class="lead text-light opacity-85 mb-4" data-i18n="hero2_sub">Tabiiy merinos jun va misrlik paxtadan tayyorlangan nafis siluetlar.</p>
+                            <button type="button" class="btn btn-noir-light" onclick="selectCategory('suits'); document.getElementById('catalogSection').scrollIntoView();" data-i18n="hero2_cta">Kostyumlarni tanlash</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide-frame d-flex align-items-center">
+                        <div class="hero-parallax-bg" data-img-key="hero3"></div>
+                        <div class="hero-scrim"></div>
+                        <div class="container hero-content">
+                            <span class="badge rounded-pill px-3 py-2 mb-3 text-uppercase" style="background-color: rgba(255,255,255,0.14); letter-spacing: 0.1em; font-size: 0.72rem;" data-i18n="hero3_kicker">Horology & Leather</span>
+                            <h1 class="display-4 fw-extrabold mb-3" data-i18n="hero3_title">Soatlar, Charm Poyabzal va Aksessuarlar</h1>
+                            <p class="lead text-light opacity-85 mb-4" data-i18n="hero3_sub">Har bir obrazni yakunlovchi mexanik soatlar va qo‘lda tikilgan charm buyumlar.</p>
+                            <button type="button" class="btn btn-noir-light" onclick="selectCategory('watches'); document.getElementById('catalogSection').scrollIntoView();" data-i18n="hero3_cta">Soatlar va aksessuarlar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#noirHeroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#noirHeroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CAMPAIGN BANNERS: NEW COLLECTION & PREMIUM BRANDS -->
+    <section class="py-5 reveal-section" style="background-color: var(--cool-gray-bg);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="campaign-banner">
+                        <img data-img-key="bannerNew" alt="Yangi Kolleksiya">
+                        <div class="campaign-banner-overlay">
+                            <span class="badge bg-white text-dark mb-2 fw-bold" data-i18n="banner_new_badge">YANGI KOLLEKSIYA</span>
+                            <h2 class="h3 fw-extrabold mb-2" data-i18n="banner_new_title">Noir Monolith Kapsulasi</h2>
+                            <p class="small text-light opacity-85 mb-3" style="max-width: 460px;" data-i18n="banner_new_desc">Og‘ir grammli paxta futbolkalar, to‘g‘ri bichimli shimlar va zamonaviy shahar siluetlari.</p>
+                            <button type="button" class="btn btn-noir-light btn-sm px-4 py-2" onclick="selectCategory('all'); $('#sortSelect').val('featured').trigger('change'); document.getElementById('catalogSection').scrollIntoView();" data-i18n="banner_new_btn">Katalogga o‘tish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="campaign-banner">
+                        <img data-img-key="bannerBrands" alt="Premium Brendlar">
+                        <div class="campaign-banner-overlay">
+                            <span class="badge mb-2 fw-bold" style="background-color: var(--deep-navy); color: #fff;" data-i18n="banner_brand_badge">PREMIUM BRENDLAR</span>
+                            <h2 class="h3 fw-extrabold mb-2" data-i18n="banner_brand_title">Selektiv Italiya va Yevropa Uylari</h2>
+                            <p class="small text-light opacity-85 mb-3" data-i18n="banner_brand_desc">Tanlangan brendlarning eksklyuziv modellari va mavsumiy chegirmalari.</p>
+                            <a href="#brandsSection" class="btn btn-outline-light btn-sm px-4 py-2 fw-semibold" data-i18n="banner_brand_btn">Brendlarni ko‘rish</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CATALOG SECTION: CATEGORIES, SEARCH & SORTING -->
+    <section id="catalogSection" class="py-5 reveal-section">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 0.12em;" data-i18n="cat_kicker">MAHSULOTLAR KATALOGI</small>
+                    <h2 class="h2 fw-extrabold mb-0 mt-1" data-i18n="cat_heading">Tanlangan Erkaklar Kiyimlari</h2>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label for="sortSelect" class="small fw-semibold text-muted text-nowrap" data-i18n="sort_label">Saralash:</label>
+                    <select id="sortSelect" class="form-select form-select-sm fw-semibold" style="width: 215px; border-radius: 8px; border-color: var(--cool-gray-border);">
+                        <option value="featured" data-i18n="sort_featured">Tanlangan (Featured)</option>
+                        <option value="price_asc" data-i18n="sort_price_asc">Narx: Arzonidan qimmatiga</option>
+                        <option value="price_desc" data-i18n="sort_price_desc">Narx: Qimmatidan arzoniga</option>
+                        <option value="rating" data-i18n="sort_rating">Reyting bo‘yicha</option>
+                        <option value="discount" data-i18n="sort_discount">Chegirma foizi bo‘yicha</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="category-bar mb-4" id="categoryPillsContainer">
+                <button type="button" class="cat-pill active" data-cat="all" data-i18n="cat_all">Barchasi</button>
+                <button type="button" class="cat-pill" data-cat="sale" data-i18n="cat_sale">Chegirma</button>
+                <button type="button" class="cat-pill" data-cat="tshirts" data-i18n="cat_tshirts">Futbolkalar</button>
+                <button type="button" class="cat-pill" data-cat="shirts" data-i18n="cat_shirts">Ko‘ylaklar</button>
+                <button type="button" class="cat-pill" data-cat="pants" data-i18n="cat_pants">Shimlar</button>
+                <button type="button" class="cat-pill" data-cat="suits" data-i18n="cat_suits">Kostyumlar</button>
+                <button type="button" class="cat-pill" data-cat="shoes" data-i18n="cat_shoes">Oyoq kiyimlar</button>
+                <button type="button" class="cat-pill" data-cat="watches" data-i18n="cat_watches">Soatlar</button>
+                <button type="button" class="cat-pill" data-cat="accessories" data-i18n="cat_accessories">Aksessuarlar</button>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+                <span id="catalogCountLabel">0 ta mahsulot</span>
+                <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold" style="color: var(--deep-navy);" onclick="resetCatalogFilters();" data-i18n="reset_filters">Filtrlarni tiklash</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="row g-4" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- 5. OUTFIT COMBINATIONS & COMPLETE SETS ("TAYYOR KOMPLEKTLAR") -->
+    <section id="outfitsSection" class="py-5 reveal-section" style="background-color: var(--cool-gray-bg);">
+        <div class="container">
+            <div class="mb-4">
+                <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 0.12em;" data-i18n="outfit_kicker">CURATED STYLING</small>
+                <h2 class="h2 fw-extrabold mb-1 mt-1" data-i18n="outfit_heading">Tayyor Komplektlar</h2>
+                <p class="text-muted mb-0" data-i18n="outfit_sub">Stilistlarimiz tomonidan bir-biriga moslab tanlangan tayyor obrazlarni bir bosishda savatchaga qo‘shing.</p>
+            </div>
+            <div class="row g-4" id="outfitsGrid"></div>
+        </div>
+    </section>
+
+    <!-- PARTNER BRANDS SHOWCASE -->
+    <section id="brandsSection" class="py-5 reveal-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 0.12em;" data-i18n="brands_kicker">PREMIUM HOUSES</small>
+                <h2 class="h3 fw-extrabold mt-1" data-i18n="brands_heading">Hamkor Brendlar</h2>
+            </div>
+            <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
+                <div class="col"><div class="brand-tile">ATELIER NOIR</div></div>
+                <div class="col"><div class="brand-tile">SORENTO MILANO</div></div>
+                <div class="col"><div class="brand-tile">VANDERBILT</div></div>
+                <div class="col"><div class="brand-tile">KRONOS GENEVE</div></div>
+                <div class="col"><div class="brand-tile">MONOLITH LAB</div></div>
+                <div class="col"><div class="brand-tile">CALZATURIFICIO</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section class="py-5 reveal-section" style="background-color: var(--cool-gray-bg);">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+                <div>
+                    <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 0.12em;" data-i18n="reviews_kicker">MIJOZLAR FIKRI</small>
+                    <h2 class="h3 fw-extrabold mb-0 mt-1" data-i18n="reviews_heading">Xaridorlar Sharhlari</h2>
+                </div>
+                <span class="small text-muted" data-i18n="reviews_note">Har bir mahsulot sahifasida rasm bilan sharh qoldirish mumkin</span>
+            </div>
+            <div class="row g-4" id="featuredReviewsRow"></div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ ACCORDION -->
+    <section id="faqSection" class="py-5 reveal-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-4">
+                        <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 0.12em;">FAQ</small>
+                        <h2 class="h3 fw-extrabold mt-1" data-i18n="faq_heading">Ko‘p Beriladigan Savollar</h2>
+                    </div>
+                    <div class="accordion border rounded-3 overflow-hidden" id="noirFaqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#noirFaq1" data-i18n="faq1_q">
+                                    Yetkazib berish narxi va muddati qanday?
+                                </button>
+                            </h2>
+                            <div id="noirFaq1" class="accordion-collapse collapse show" data-bs-parent="#noirFaqAccordion">
+                                <div class="accordion-body small text-muted" data-i18n="faq1_a">
+                                    500 000 so‘mdan yuqori buyurtmalarga yetkazib berish BEPUL. 500 000 so‘mgacha bo‘lgan buyurtmalarda standart yetkazish 35 000 so‘mni tashkil etadi. Toshkent bo‘ylab 24 soat ichida yetkaziladi.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#noirFaq2" data-i18n="faq2_q">
+                                    O‘lcham mos kelmasa almashtirish yoki qaytarish mumkinmi?
+                                </button>
+                            </h2>
+                            <div id="noirFaq2" class="accordion-collapse collapse" data-bs-parent="#noirFaqAccordion">
+                                <div class="accordion-body small text-muted" data-i18n="faq2_a">
+                                    Ha, mahsulot yorliqlari buzilmagan va kiyilmagan holatda 14 kalendar kuni ichida boshqa o‘lchamga almashtirish yoki qaytarish mumkin.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#noirFaq3" data-i18n="faq3_q">
+                                    Buyurtmalar qanday tasdiqlanadi va Telegram botga yuboriladi?
+                                </button>
+                            </h2>
+                            <div id="noirFaq3" class="accordion-collapse collapse" data-bs-parent="#noirFaqAccordion">
+                                <div class="accordion-body small text-muted" data-i18n="faq3_a">
+                                    Buyurtma rasmiylashtirilgach ma'lumotlar saqlanadi, ombor qoldig‘i yangilanadi va Telegram Bot API sozlamalariga muvofiq chek yuboriladi (ishlab chiqarishda Bot Tokenni backend proxy serverda saqlang).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MULTI-COLUMN FOOTER -->
+    <footer class="pt-5 pb-4 text-light" style="background-color: var(--noir-black);">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4">
+                    <div class="brand-font fw-extrabold fs-4 mb-2">ATELIER NOIR</div>
+                    <p class="small text-secondary mb-3" data-i18n="footer_desc">Minimalizm, aniq bichim va ishonchli materiallarga asoslangan zamonaviy erkaklar kiyim do‘koni.</p>
+                    <div class="small text-secondary">hello@ateliernoir.uz • +998 (71) 205-44-88</div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold small text-uppercase mb-3" style="letter-spacing: 0.08em;" data-i18n="footer_nav">Bo‘limlar</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#catalogSection" class="text-decoration-none text-secondary" data-i18n="nav_collection">Kolleksiya</a></li>
+                        <li><a href="#outfitsSection" class="text-decoration-none text-secondary" data-i18n="nav_outfits">Komplektlar</a></li>
+                        <li><a href="#brandsSection" class="text-decoration-none text-secondary" data-i18n="nav_brands">Brendlar</a></li>
+                        <li><a href="#faqSection" class="text-decoration-none text-secondary" data-i18n="nav_faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold small text-uppercase mb-3" style="letter-spacing: 0.08em;" data-i18n="footer_kabinet">Kabinet & Boshqaruv</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#" class="text-decoration-none text-secondary" data-bs-toggle="modal" data-bs-target="#accountModal" onclick="renderAccountOrders();" data-i18n="account_orders_link">Buyurtmalar tarixi</a></li>
+                        <li><a href="#" class="text-decoration-none text-secondary" data-bs-toggle="modal" data-bs-target="#adminModal" onclick="openAdminDashboard();" data-i18n="admin_btn">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold small text-uppercase mb-3" style="letter-spacing: 0.08em;" data-i18n="footer_payments">To‘lov usullari</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-dark border border-secondary px-3 py-2">UZCARD</span>
+                        <span class="badge bg-dark border border-secondary px-3 py-2">HUMO</span>
+                        <span class="badge bg-dark border border-secondary px-3 py-2">PAYME / CLICK</span>
+                        <span class="badge bg-dark border border-secondary px-3 py-2">CASH</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
+                <span>&copy; 2026 ATELIER NOIR. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+                <span class="mt-1 mt-sm-0">Black • White • Cool Gray • Deep Navy</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SLIDE-OUT SHOPPING CART DRAWER                                     -->
+    <!-- ===================================================================== -->
+    <div class="offcanvas offcanvas-end noir-drawer" tabindex="-1" id="cartDrawer" style="width: 430px; max-width: 100vw;">
+        <div class="offcanvas-header border-bottom px-4 py-3">
+            <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2">
+                <span data-i18n="cart_btn">Savatcha</span>
+                <span class="badge rounded-pill" style="background-color: var(--deep-navy);" id="drawerCartCount">0</span>
+            </h5>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-4">
+            <div id="cartItemsList" class="flex-grow-1 overflow-auto pe-1"></div>
+
+            <div id="cartSummaryBlock" class="border-top pt-3 mt-3 d-none">
+                <div class="d-flex justify-content-between small text-muted mb-1">
+                    <span data-i18n="subtotal_lbl">Oraliq summa:</span>
+                    <span id="cartSubtotalVal">0 so‘m</span>
+                </div>
+                <div class="d-flex justify-content-between small text-muted mb-2">
+                    <span data-i18n="shipping_lbl">Yetkazib berish:</span>
+                    <span id="cartShippingVal">35 000 so‘m</span>
+                </div>
+                <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-2 mb-3">
+                    <span data-i18n="total_lbl">Jami:</span>
+                    <span style="color: var(--deep-navy);" id="cartTotalVal">0 so‘m</span>
+                </div>
+                <button type="button" class="btn btn-noir-primary w-100 py-2.5" onclick="openCheckoutModal();" data-i18n="checkout_btn">Buyurtma berish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WISHLIST DRAWER -->
+    <div class="offcanvas offcanvas-end noir-drawer" tabindex="-1" id="wishlistDrawer" style="width: 410px; max-width: 100vw;">
+        <div class="offcanvas-header border-bottom px-4 py-3">
+            <h5 class="offcanvas-title fw-bold" data-i18n="wishlist_heading">Sevimli mahsulotlar</h5>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body p-4" id="wishlistItemsList"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. PRODUCT DETAIL MODAL: SIZE GUIDE, CARE & REVIEWS + PHOTO UPLOAD    -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold" id="detailModalTitle">Mahsulot tafsilotlari</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4" id="productDetailBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CHECKOUT MODAL WITH DELIVERY & TELEGRAM BOT API SIMULATION         -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold" data-i18n="checkout_title">Buyurtmani rasmiylashtirish</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="noirCheckoutForm">
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold" data-i18n="lbl_name">Ism va familiya *</label>
+                                <input type="text" id="chkName" class="form-control" required placeholder="Javohir Rustamov">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold" data-i18n="lbl_phone">Telefon raqam *</label>
+                                <input type="tel" id="chkPhone" class="form-control" required placeholder="+998 90 987 65 43">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold" data-i18n="lbl_city">Shahar / Viloyat *</label>
+                                <input type="text" id="chkCity" class="form-control" required placeholder="Toshkent sh.">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold" data-i18n="lbl_delivery_method">Yetkazib berish usuli</label>
+                                <select id="chkDeliveryMethod" class="form-select">
+                                    <option value="Kuryer (Eshikkacha)">Kuryer orqali eshikkacha</option>
+                                    <option value="Olib ketish (Showroom)">ATELIER NOIR Showroomdan olib ketish</option>
+                                    <option value="Pochta / Logistika">Viloyatlarga pochta / logistika</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold" data-i18n="lbl_address">To‘liq manzil *</label>
+                                <input type="text" id="chkAddress" class="form-control" required placeholder="Shota Rustaveli ko‘chasi, 45-uy, 12-xonadon">
+                            </div>
+
+                            <!-- Optional Telegram Bot API Simulation Box -->
+                            <div class="col-12">
+                                <div class="p-3 rounded-3 border" style="background-color: var(--cool-gray-bg);">
+                                    <div class="fw-bold small mb-1" style="color: var(--deep-navy);">
+                                        <i class="bi bi-telegram me-1"></i> Telegram Bot API Simulyatsiyasi (Ixtiyoriy)
+                                    </div>
+                                    <p class="text-muted mb-2" style="font-size: 0.76rem;">
+                                        <strong>Xavfsizlik eslatmasi:</strong> Haqiqiy loyihada Bot Tokenni brauzerda emas, xavfsiz <u>Backend Proxy</u> serverda saqlang. Bo‘sh qoldirilsa lokal simulyatsiya cheki yaratiladi.
+                                    </p>
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <input type="text" id="chkTgToken" class="form-control form-control-sm" placeholder="Bot Token (masalan: 123456:ABC...)">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="text" id="chkTgChatId" class="form-control form-control-sm" placeholder="Chat ID (masalan: -100123456789)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instant Receipt Preview -->
+                        <div id="orderReceiptPreview" class="mt-4 d-none">
+                            <div class="alert alert-dark small mb-2 py-2">
+                                <i class="bi bi-check2-circle me-1"></i> Buyurtma saqlandi va chek tayyorlandi:
+                            </div>
+                            <div class="tg-log-box" id="orderReceiptText"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top px-4 py-3 d-flex justify-content-between align-items-center" id="checkoutModalFooter">
+                        <div>
+                            <small class="text-muted d-block" data-i18n="total_lbl">Jami to‘lov:</small>
+                            <strong class="fs-5" style="color: var(--deep-navy);" id="chkTotalDisplay">0 so‘m</strong>
+                        </div>
+                        <button type="submit" id="confirmOrderBtn" class="btn btn-noir-primary px-4 py-2.5" data-i18n="confirm_order">Buyurtmani tasdiqlash</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 8. ACCOUNT & ORDER HISTORY MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="accountModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold" data-i18n="account_title">Shaxsiy Kabinet & Buyurtmalar Tarixi</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="p-3 rounded-3 border mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background-color: var(--cool-gray-bg);">
+                        <div>
+                            <div class="fw-bold" id="accountUserName">Javohir Rustamov</div>
+                            <div class="small text-muted" id="accountUserContact">+998 90 987 65 43 • Toshkent sh.</div>
+                        </div>
+                        <span class="badge" style="background-color: var(--deep-navy);">ATELIER NOIR MEMBER</span>
+                    </div>
+                    <h6 class="fw-bold mb-3" data-i18n="account_orders_link">Buyurtmalar tarixi</h6>
+                    <div id="accountOrdersContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 8. ADMIN PANEL MODAL: CHART.JS, ADD/DELETE, STOCK & ORDER STATUSES    -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="adminModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-bottom px-4 py-3" style="background-color: var(--cool-gray-bg);">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-sliders2 me-2"></i><span data-i18n="admin_heading">ATELIER NOIR — Admin Boshqaruv Paneli</span></h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <ul class="nav nav-pills mb-4 gap-2" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active fw-semibold small" data-bs-toggle="pill" data-bs-target="#tabSalesChart" data-i18n="admin_tab_analytics">Savdo Analitikasi</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-semibold small" data-bs-toggle="pill" data-bs-target="#tabManageProducts" onclick="renderAdminProductRows();" data-i18n="admin_tab_products">Mahsulotlar va Ombor</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-semibold small" data-bs-toggle="pill" data-bs-target="#tabManageOrders" onclick="renderAdminOrderRows();" data-i18n="admin_tab_orders">Buyurtmalar Holati</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Chart.js Analytics -->
+                        <div class="tab-pane fade show active" id="tabSalesChart">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="p-3 border rounded-3" style="background-color: var(--cool-gray-bg);">
+                                        <div class="small text-muted">Jami savdo aylanmasi</div>
+                                        <div class="fs-5 fw-extrabold mt-1" style="color: var(--deep-navy);" id="adminStatRevenue">0 so‘m</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 border rounded-3" style="background-color: var(--cool-gray-bg);">
+                                        <div class="small text-muted">Buyurtmalar soni</div>
+                                        <div class="fs-5 fw-extrabold mt-1" id="adminStatOrders">0</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 border rounded-3" style="background-color: var(--cool-gray-bg);">
+                                        <div class="small text-muted">Katalogdagi modellar</div>
+                                        <div class="fs-5 fw-extrabold mt-1" id="adminStatProducts">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 border rounded-3 bg-white">
+                                <h6 class="fw-bold mb-3">Haftalik savdo grafigi (ming so‘m)</h6>
+                                <canvas id="noirSalesChart" height="105"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Add/Delete Products & Stock Management -->
+                        <div class="tab-pane fade" id="tabManageProducts">
+                            <form id="adminAddProductForm" class="p-3 border rounded-3 mb-4" style="background-color: var(--cool-gray-bg);">
+                                <h6 class="fw-bold mb-3">Yangi mahsulot qo‘shish</h6>
+                                <div class="row g-2">
+                                    <div class="col-md-4">
+                                        <input type="text" id="admProdTitle" class="form-control form-control-sm" placeholder="Mahsulot nomi *" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="admProdCat" class="form-select form-select-sm">
+                                            <option value="tshirts">Futbolkalar</option>
+                                            <option value="shirts">Ko‘ylaklar</option>
+                                            <option value="pants">Shimlar</option>
+                                            <option value="suits">Kostyumlar</option>
+                                            <option value="shoes">Oyoq kiyimlar</option>
+                                            <option value="watches">Soatlar</option>
+                                            <option value="accessories">Aksessuarlar</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="text" id="admProdSku" class="form-control form-control-sm" placeholder="AN-109 *" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="number" id="admProdPrice" class="form-control form-control-sm" placeholder="Narxi (so‘m) *" required min="1000">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="number" id="admProdOldPrice" class="form-control form-control-sm" placeholder="Eski narxi" min="0">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="number" id="admProdStock" class="form-control form-control-sm" placeholder="Ombor *" value="15" min="0" required>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <input type="text" id="admProdImg" class="form-control form-control-sm" placeholder="Rasm URL (bo‘sh qolsa avtomatik rasm)">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="submit" class="btn btn-noir-primary btn-sm w-100 py-1.5">Mahsulot qo‘shish</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle small">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>SKU</th>
+                                            <th>Nomi</th>
+                                            <th>Kategoriya</th>
+                                            <th>Narx</th>
+                                            <th>Ombor</th>
+                                            <th>O‘chirish</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminProductsTbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Order Status Updates -->
+                        <div class="tab-pane fade" id="tabManageOrders">
+                            <div id="adminOrdersList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1095;" id="noirToastContainer"></div>
+
+    <!-- SCRIPTS: jQuery 3.7, Bootstrap 5.3, Chart.js -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+        /* =====================================================================
+           1. SVG / CANVAS FALLBACK GENERATOR (NEVER BROKEN IMAGES)
+           ===================================================================== */
+        function makeFashionFallback(label, accentHex, bgHex) {
+            const safeLabel = String(label || 'ATELIER NOIR').replace(/[<>&"]/g, '').slice(0, 22);
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+                <rect width="600" height="750" fill="${bgHex || '#F4F5F7'}"/>
+                <rect x="48" y="48" width="504" height="654" rx="16" fill="#FFFFFF" stroke="#E2E5EA" stroke-width="2"/>
+                <circle cx="300" cy="270" r="95" fill="${accentHex || '#0F1E36'}" opacity="0.1"/>
+                <path d="M235 230 L275 195 L325 195 L365 230 L345 270 L330 258 L330 355 L270 355 L270 258 L255 270 Z" fill="${accentHex || '#0F1E36'}"/>
+                <text x="300" y="445" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#0B0D12" text-anchor="middle">ATELIER NOIR</text>
+                <text x="300" y="482" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#6B7280" text-anchor="middle">${safeLabel}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const MEDIA_URLS = {
+            hero1: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=80",
+            hero2: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1600&q=80",
+            hero3: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1600&q=80",
+            bannerNew: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=80",
+            bannerBrands: "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1000&q=80"
+        };
+
+        // Apply images with fallback to static banners
+        $('[data-img-key]').each(function () {
+            const key = $(this).data('img-key');
+            const src = MEDIA_URLS[key];
+            const fb = makeFashionFallback(key.toUpperCase(), '#0F1E36', '#1F2937');
+            if ($(this).is('img')) {
+                $(this).attr('src', src).on('error', function () {
+                    this.onerror = null;
+                    this.src = fb;
+                });
+            } else {
+                $(this).css('background-image', `url("${src}"), url("${fb}")`);
+            }
+        });
+
+        /* =====================================================================
+           2. MULTILINGUAL DICTIONARY (O'Z / RU / EN)
+           ===================================================================== */
+        const TRANSLATIONS = {
+            uz: {
+                top_shipping: "500 000 so‘mdan yuqori xaridlarga yetkazib berish BEPUL • Standart yetkazish: 35 000 so‘m",
+                top_atelier: "Toshkent • Samarqand • Xalqaro ekspress yetkazish",
+                brand_tag: "MEN'S ATELIER",
+                nav_collection: "Kolleksiya",
+                nav_outfits: "Komplektlar",
+                nav_brands: "Brendlar",
+                nav_faq: "FAQ",
+                search_ph: "Kiyim, brend yoki SKU qidiring...",
+                admin_btn: "Admin",
+                cart_btn: "Savatcha",
+                hero1_kicker: "Kuz / Qish • Arxitektura Uslubi",
+                hero1_title: "Minimalistik Erkaklar Garderobi",
+                hero1_sub: "To‘q ko‘k, qora va oq ranglar uyg‘unligidagi kostyumlar, jun paltolar va kundalik premium kiyimlar.",
+                hero_cta_shop: "Kolleksiyani ko‘rish",
+                hero_cta_outfits: "Tayyor komplektlar",
+                hero2_kicker: "Tailoring & Evening",
+                hero2_title: "Aniq Bichimli Kostyumlar va Ko‘ylaklar",
+                hero2_sub: "Tabiiy merinos jun va misrlik paxtadan tayyorlangan nafis siluetlar.",
+                hero2_cta: "Kostyumlarni tanlash",
+                hero3_kicker: "Horology & Leather",
+                hero3_title: "Soatlar, Charm Poyabzal va Aksessuarlar",
+                hero3_sub: "Har bir obrazni yakunlovchi mexanik soatlar va qo‘lda tikilgan charm buyumlar.",
+                hero3_cta: "Soatlar va aksessuarlar",
+                banner_new_badge: "YANGI KOLLEKSIYA",
+                banner_new_title: "Noir Monolith Kapsulasi",
+                banner_new_desc: "Og‘ir grammli paxta futbolkalar, to‘g‘ri bichimli shimlar va zamonaviy shahar siluetlari.",
+                banner_new_btn: "Katalogga o‘tish",
+                banner_brand_badge: "PREMIUM BRENDLAR",
+                banner_brand_title: "Selektiv Italiya va Yevropa Uylari",
+                banner_brand_desc: "Tanlangan brendlarning eksklyuziv modellari va mavsumiy chegirmalari.",
+                banner_brand_btn: "Brendlarni ko‘rish",
+                cat_kicker: "MAHSULOTLAR KATALOGI",
+                cat_heading: "Tanlangan Erkaklar Kiyimlari",
+                sort_label: "Saralash:",
+                sort_featured: "Tanlangan (Featured)",
+                sort_price_asc: "Narx: Arzonidan qimmatiga",
+                sort_price_desc: "Narx: Qimmatidan arzoniga",
+                sort_rating: "Reyting bo‘yicha",
+                sort_discount: "Chegirma foizi bo‘yicha",
+                cat_all: "Barchasi",
+                cat_sale: "Chegirma",
+                cat_tshirts: "Futbolkalar",
+                cat_shirts: "Ko‘ylaklar",
+                cat_pants: "Shimlar",
+                cat_suits: "Kostyumlar",
+                cat_shoes: "Oyoq kiyimlar",
+                cat_watches: "Soatlar",
+                cat_accessories: "Aksessuarlar",
+                reset_filters: "Filtrlarni tiklash",
+                outfit_kicker: "CURATED STYLING",
+                outfit_heading: "Tayyor Komplektlar",
+                outfit_sub: "Stilistlarimiz tomonidan bir-biriga moslab tanlangan tayyor obrazlarni bir bosishda savatchaga qo‘shing.",
+                brands_kicker: "PREMIUM HOUSES",
+                brands_heading: "Hamkor Brendlar",
+                reviews_kicker: "MIJOZLAR FIKRI",
+                reviews_heading: "Xaridorlar Sharhlari",
+                reviews_note: "Har bir mahsulot sahifasida rasm bilan sharh qoldirish mumkin",
+                faq_heading: "Ko‘p Beriladigan Savollar",
+                faq1_q: "Yetkazib berish narxi va muddati qanday?",
+                faq1_a: "500 000 so‘mdan yuqori buyurtmalarga yetkazib berish BEPUL. 500 000 so‘mgacha bo‘lgan buyurtmalarda standart yetkazish 35 000 so‘mni tashkil etadi. Toshkent bo‘ylab 24 soat ichida yetkaziladi.",
+                faq2_q: "O‘lcham mos kelmasa almashtirish yoki qaytarish mumkinmi?",
+                faq2_a: "Ha, mahsulot yorliqlari buzilmagan va kiyilmagan holatda 14 kalendar kuni ichida boshqa o‘lchamga almashtirish yoki qaytarish mumkin.",
+                faq3_q: "Buyurtmalar qanday tasdiqlanadi va Telegram botga yuboriladi?",
+                faq3_a: "Buyurtma rasmiylashtirilgach ma'lumotlar saqlanadi, ombor qoldig‘i yangilanadi va Telegram Bot API sozlamalariga muvofiq chek yuboriladi (ishlab chiqarishda Bot Tokenni backend proxy serverda saqlang).",
+                footer_desc: "Minimalizm, aniq bichim va ishonchli materiallarga asoslangan zamonaviy erkaklar kiyim do‘koni.",
+                footer_nav: "Bo‘limlar",
+                footer_kabinet: "Kabinet & Boshqaruv",
+                account_orders_link: "Buyurtmalar tarixi",
+                footer_payments: "To‘lov usullari",
+                footer_rights: "Barcha huquqlar himoyalangan.",
+                subtotal_lbl: "Oraliq summa:",
+                shipping_lbl: "Yetkazib berish:",
+                total_lbl: "Jami:",
+                checkout_btn: "Buyurtma berish",
+                wishlist_heading: "Sevimli mahsulotlar",
+                checkout_title: "Buyurtmani rasmiylashtirish",
+                lbl_name: "Ism va familiya *",
+                lbl_phone: "Telefon raqam *",
+                lbl_city: "Shahar / Viloyat *",
+                lbl_delivery_method: "Yetkazib berish usuli",
+                lbl_address: "To‘liq manzil *",
+                confirm_order: "Buyurtmani tasdiqlash",
+                account_title: "Shaxsiy Kabinet & Buyurtmalar Tarixi",
+                admin_heading: "ATELIER NOIR — Admin Boshqaruv Paneli",
+                admin_tab_analytics: "Savdo Analitikasi",
+                admin_tab_products: "Mahsulotlar va Ombor",
+                admin_tab_orders: "Buyurtmalar Holati",
+                add_to_cart: "Savatchaga",
+                details_btn: "Tafsilot",
+                add_outfit_btn: "Komplektni savatchaga qo‘shish",
+                in_stock: "Omborda mavjud",
+                out_stock: "Tugagan"
+            },
+            ru: {
+                top_shipping: "Бесплатная доставка при заказе от 500 000 сум • Стандартная доставка: 35 000 сум",
+                top_atelier: "Ташкент • Самарканд • Международная экспресс-доставка",
+                brand_tag: "MEN'S ATELIER",
+                nav_collection: "Коллекция",
+                nav_outfits: "Комплекты",
+                nav_brands: "Бренды",
+                nav_faq: "FAQ",
+                search_ph: "Поиск одежды, бренда или SKU...",
+                admin_btn: "Админ",
+                cart_btn: "Корзина",
+                hero1_kicker: "Осень / Зима • Архитектурный Крой",
+                hero1_title: "Минималистичный Мужской Гардероб",
+                hero1_sub: "Костюмы, шерстяные пальто и повседневная база в оттенках глубокого синего, черного и белого.",
+                hero_cta_shop: "Смотреть коллекцию",
+                hero_cta_outfits: "Готовые образы",
+                hero2_kicker: "Tailoring & Evening",
+                hero2_title: "Костюмы и Рубашки Точного Кроя",
+                hero2_sub: "Выверенные силуэты из натуральной мериносовой шерсти и египетского хлопка.",
+                hero2_cta: "Выбрать костюмы",
+                hero3_kicker: "Horology & Leather",
+                hero3_title: "Часы, Кожаная Обувь и Аксессуары",
+                hero3_sub: "Механические часы и изделия из натуральной кожи для завершенного образа.",
+                hero3_cta: "Часы и аксессуары",
+                banner_new_badge: "НОВАЯ КОЛЛЕКЦИЯ",
+                banner_new_title: "Капсула Noir Monolith",
+                banner_new_desc: "Плотные хлопковые футболки, брюки прямого кроя и лаконичные городские силуэты.",
+                banner_new_btn: "В каталог",
+                banner_brand_badge: "ПРЕМИУМ БРЕНДЫ",
+                banner_brand_title: "Селективные Европейские Дома",
+                banner_brand_desc: "Лимитированные модели и сезонные предложения выбранных брендов.",
+                banner_brand_btn: "Смотреть бренды",
+                cat_kicker: "КАТАЛОГ ТОВАРОВ",
+                cat_heading: "Избранная Мужская Одежда",
+                sort_label: "Сортировка:",
+                sort_featured: "Рекомендуемые",
+                sort_price_asc: "Цена: по возрастанию",
+                sort_price_desc: "Цена: по убыванию",
+                sort_rating: "По рейтингу",
+                sort_discount: "По размеру скидки",
+                cat_all: "Все",
+                cat_sale: "Скидки",
+                cat_tshirts: "Футболки",
+                cat_shirts: "Рубашки",
+                cat_pants: "Брюки",
+                cat_suits: "Костюмы",
+                cat_shoes: "Обувь",
+                cat_watches: "Часы",
+                cat_accessories: "Аксессуары",
+                reset_filters: "Сбросить фильтры",
+                outfit_kicker: "CURATED STYLING",
+                outfit_heading: "Готовые Комплекты",
+                outfit_sub: "Добавьте продуманный образ целиком в корзину в один клик.",
+                brands_kicker: "PREMIUM HOUSES",
+                brands_heading: "Бренды-Партнеры",
+                reviews_kicker: "ОТЗЫВЫ ПОКУПАТЕЛЕЙ",
+                reviews_heading: "Отзывы Клиентов",
+                reviews_note: "Оставить отзыв с фото можно на странице любого товара",
+                faq_heading: "Частые Вопросы",
+                faq1_q: "Какова стоимость и сроки доставки?",
+                faq1_a: "Доставка БЕСПЛАТНА при заказе от 500 000 сум. До 500 000 сум стандартная доставка составляет 35 000 сум.",
+                faq2_q: "Возможен ли обмен или возврат размера?",
+                faq2_a: "Да, обмен или возврат возможен в течение 14 календарных дней при сохранении бирок и товарного вида.",
+                faq3_q: "Как отправляются уведомления в Telegram бота?",
+                faq3_a: "При оформлении заказ сохраняется, остаток на складе обновляется, а чек формируется по настройкам Telegram Bot API (в продакшене храните токен на безопасном backend proxy).",
+                footer_desc: "Современный магазин мужской одежды с акцентом на минимализм, крой и качество тканей.",
+                footer_nav: "Разделы",
+                footer_kabinet: "Кабинет и Управление",
+                account_orders_link: "История заказов",
+                footer_payments: "Способы оплаты",
+                footer_rights: "Все права защищены.",
+                subtotal_lbl: "Сумма товаров:",
+                shipping_lbl: "Доставка:",
+                total_lbl: "Итого:",
+                checkout_btn: "Оформить заказ",
+                wishlist_heading: "Избранное",
+                checkout_title: "Оформление заказа",
+                lbl_name: "Имя и фамилия *",
+                lbl_phone: "Телефон *",
+                lbl_city: "Город / Регион *",
+                lbl_delivery_method: "Способ доставки",
+                lbl_address: "Адрес доставки *",
+                confirm_order: "Подтвердить заказ",
+                account_title: "Личный Кабинет и История Заказов",
+                admin_heading: "ATELIER NOIR — Панель Администратора",
+                admin_tab_analytics: "Аналитика продаж",
+                admin_tab_products: "Товары и Склад",
+                admin_tab_orders: "Статусы заказов",
+                add_to_cart: "В корзину",
+                details_btn: "Детали",
+                add_outfit_btn: "Добавить комплект в корзину",
+                in_stock: "В наличии",
+                out_stock: "Нет в наличии"
+            },
+            en: {
+                top_shipping: "FREE shipping on orders over 500,000 UZS • Standard shipping: 35,000 UZS",
+                top_atelier: "Tashkent • Samarkand • Worldwide Express",
+                brand_tag: "MEN'S ATELIER",
+                nav_collection: "Collection",
+                nav_outfits: "Outfit Sets",
+                nav_brands: "Brands",
+                nav_faq: "FAQ",
+                search_ph: "Search garments, brands, or SKU...",
+                admin_btn: "Admin",
+                cart_btn: "Cart",
+                hero1_kicker: "Autumn / Winter • Architectural Tailoring",
+                hero1_title: "Minimalist Men's Wardrobe",
+                hero1_sub: "Tailored suits, wool coats, and refined essentials in deep navy, obsidian black, and crisp white.",
+                hero_cta_shop: "Explore Collection",
+                hero_cta_outfits: "Shop Outfit Sets",
+                hero2_kicker: "Tailoring & Evening",
+                hero2_title: "Structured Suits & Crisp Dress Shirts",
+                hero2_sub: "Clean silhouettes crafted from merino wool blends and long-staple cotton.",
+                hero2_cta: "Shop Suits",
+                hero3_kicker: "Horology & Leather",
+                hero3_title: "Timepieces, Leather Footwear & Accessories",
+                hero3_sub: "Mechanical watches and handcrafted leather essentials that complete the silhouette.",
+                hero3_cta: "Shop Watches & Gear",
+                banner_new_badge: "NEW COLLECTION",
+                banner_new_title: "Noir Monolith Capsule",
+                banner_new_desc: "Heavyweight jersey tees, straight-cut trousers, and modern urban proportions.",
+                banner_new_btn: "Shop Capsule",
+                banner_brand_badge: "PREMIUM BRANDS",
+                banner_brand_title: "Curated European Houses",
+                banner_brand_desc: "Selected labels with exclusive cuts and seasonal markdowns.",
+                banner_brand_btn: "View Brands",
+                cat_kicker: "CURATED CATALOG",
+                cat_heading: "Featured Menswear",
+                sort_label: "Sort:",
+                sort_featured: "Featured",
+                sort_price_asc: "Price: Low to High",
+                sort_price_desc: "Price: High to Low",
+                sort_rating: "Highest Rated",
+                sort_discount: "Biggest Discount",
+                cat_all: "All",
+                cat_sale: "Sale",
+                cat_tshirts: "T-Shirts",
+                cat_shirts: "Shirts",
+                cat_pants: "Trousers",
+                cat_suits: "Suits",
+                cat_shoes: "Footwear",
+                cat_watches: "Watches",
+                cat_accessories: "Accessories",
+                reset_filters: "Reset Filters",
+                outfit_kicker: "CURATED STYLING",
+                outfit_heading: "Complete Outfit Sets",
+                outfit_sub: "Add a full stylist-curated menswear combination to your cart in a single click.",
+                brands_kicker: "PREMIUM HOUSES",
+                brands_heading: "Partner Brands",
+                reviews_kicker: "CLIENT IMPRESSIONS",
+                reviews_heading: "Verified Reviews",
+                reviews_note: "Submit a rating and optional photo on any product detail view",
+                faq_heading: "Frequently Asked Questions",
+                faq1_q: "What are shipping costs and delivery times?",
+                faq1_a: "Shipping is FREE on orders over 500,000 UZS, and 35,000 UZS for orders below 500,000 UZS. Express delivery within Tashkent takes up to 24 hours.",
+                faq2_q: "Can I exchange or return an item if sizing is off?",
+                faq2_a: "Yes, unworn items with original tags intact can be exchanged or returned within 14 calendar days.",
+                faq3_q: "How are orders sent to Telegram Bot?",
+                faq3_a: "Orders are saved locally, stock decrements automatically, and a formatted receipt is generated/sent via Telegram Bot API settings (keep Bot Token on a secure backend proxy in production).",
+                footer_desc: "Contemporary menswear storefront defined by restraint, clean tailoring, and lasting materials.",
+                footer_nav: "Navigation",
+                footer_kabinet: "Account & Admin",
+                account_orders_link: "Order History",
+                footer_payments: "Payment Methods",
+                footer_rights: "All rights reserved.",
+                subtotal_lbl: "Subtotal:",
+                shipping_lbl: "Shipping:",
+                total_lbl: "Total:",
+                checkout_btn: "Proceed to Checkout",
+                wishlist_heading: "Saved Wishlist",
+                checkout_title: "Order Checkout",
+                lbl_name: "Full Name *",
+                lbl_phone: "Phone Number *",
+                lbl_city: "City / Region *",
+                lbl_delivery_method: "Delivery Method",
+                lbl_address: "Delivery Address *",
+                confirm_order: "Confirm Order",
+                account_title: "Account & Order History",
+                admin_heading: "ATELIER NOIR — Admin Console",
+                admin_tab_analytics: "Sales Analytics",
+                admin_tab_products: "Products & Stock",
+                admin_tab_orders: "Order Statuses",
+                add_to_cart: "Add to Cart",
+                details_btn: "Details",
+                add_outfit_btn: "Add Outfit Set to Cart",
+                in_stock: "In Stock",
+                out_stock: "Out of Stock"
+            }
+        };
+
+        /* =====================================================================
+           3. INITIAL CATALOG DATA (ALL 7 CATEGORIES + SALE ITEMS)
+           ===================================================================== */
+        const INITIAL_PRODUCTS = [
+            {
+                id: 101,
+                sku: "AN-TS-01",
+                category: "tshirts",
+                brand: "Noir Monolith",
+                title: { uz: "Heavyweight Boxy Futbolka", ru: "Плотная футболка Boxy", en: "Heavyweight Boxy T-Shirt" },
+                price: 245000,
+                oldPrice: 290000,
+                rating: 4.9,
+                stock: 22,
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Noir Black", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Crisp White", hex: "#FFFFFF", img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Deep Navy", hex: "#0F1E36", img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "280 GSM 100% Organik Paxta • Tushirilgan yelka chizig‘i • 30°C da yuvilsin"
+            },
+            {
+                id: 102,
+                sku: "AN-SH-02",
+                category: "shirts",
+                brand: "Sorento Milano",
+                title: { uz: "Poplin Klassik Ko‘ylak", ru: "Классическая рубашка поплин", en: "Crisp Poplin Dress Shirt" },
+                price: 380000,
+                oldPrice: 0,
+                rating: 4.8,
+                stock: 16,
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Crisp White", hex: "#FFFFFF", img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Deep Navy", hex: "#0F1E36", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Cool Gray", hex: "#6B7280", img: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "100% Misr Poplini • Sadaf tugmalar • Nozik dazmollash"
+            },
+            {
+                id: 103,
+                sku: "AN-PN-03",
+                category: "pants",
+                brand: "ATELIER NOIR",
+                title: { uz: "Pleated Straight Shim", ru: "Прямые брюки со складкой", en: "Pleated Straight Trouser" },
+                price: 490000,
+                oldPrice: 580000,
+                rating: 4.9,
+                stock: 14,
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Deep Navy", hex: "#0F1E36", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Noir Black", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Cool Gray", hex: "#6B7280", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "68% Viskoza, 28% Jun, 4% Elastan • Erkin to‘g‘ri bichim"
+            },
+            {
+                id: 104,
+                sku: "AN-ST-04",
+                category: "suits",
+                brand: "Vanderbilt",
+                title: { uz: "Ikki Bortli Kostyum-Troyka", ru: "Двубортный костюм-тройка", en: "Double-Breasted Tailored Suit" },
+                price: 1890000,
+                oldPrice: 2250000,
+                rating: 5.0,
+                stock: 8,
+                sizes: ["M", "L", "XL"],
+                colors: [
+                    { name: "Deep Navy", hex: "#0F1E36", img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Noir Black", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "80% Merino Jun, 20% Viskoza • Faqat quruq tozalash (Dry Clean)"
+            },
+            {
+                id: 105,
+                sku: "AN-SHOE-05",
+                category: "shoes",
+                brand: "Calzaturificio",
+                title: { uz: "Derby Charm Oyoq Kiyim", ru: "Кожаные дерби", en: "Full-Grain Leather Derby" },
+                price: 960000,
+                oldPrice: 1120000,
+                rating: 4.8,
+                stock: 11,
+                sizes: ["40", "41", "42", "43", "44"],
+                colors: [
+                    { name: "Noir Black", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Espresso Leather", hex: "#3F2A1D", img: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "100% Tabiiy Buzoq Charmi • Sirpanmaydigan rezina taglik"
+            },
+            {
+                id: 106,
+                sku: "AN-WT-06",
+                category: "watches",
+                brand: "Kronos Geneve",
+                title: { uz: "Chronograph Steel Soat", ru: "Стальной хронограф", en: "Minimalist Steel Chronograph" },
+                price: 1420000,
+                oldPrice: 0,
+                rating: 4.9,
+                stock: 9,
+                sizes: ["40mm", "42mm"],
+                colors: [
+                    { name: "Steel / Navy", hex: "#0F1E36", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Obsidian Dial", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "316L Jarrohlik Po‘lati • Sapfir shisha • 5 ATM suvga chidamli"
+            },
+            {
+                id: 107,
+                sku: "AN-AC-07",
+                category: "accessories",
+                brand: "ATELIER NOIR",
+                title: { uz: "Charm Kamar va Hamyon To‘plami", ru: "Кожаный ремень и картхолдер", en: "Leather Belt & Cardholder" },
+                price: 340000,
+                oldPrice: 410000,
+                rating: 4.7,
+                stock: 19,
+                sizes: ["One Size"],
+                colors: [
+                    { name: "Noir Black", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Deep Navy", hex: "#0F1E36", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "100% Tabiiy Charm • Mat metall qisqich"
+            },
+            {
+                id: 108,
+                sku: "AN-ST-08",
+                category: "suits",
+                brand: "Sorento Milano",
+                title: { uz: "Overshirt Blazer Kostyum", ru: "Блейзер-рубашка из шерсти", en: "Structured Wool Overshirt" },
+                price: 780000,
+                oldPrice: 0,
+                rating: 4.8,
+                stock: 12,
+                sizes: ["S", "M", "L", "XL"],
+                colors: [
+                    { name: "Cool Gray", hex: "#6B7280", img: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80" },
+                    { name: "Noir Black", hex: "#0B0D12", img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" }
+                ],
+                fabric: "60% Jun, 40% Poliester • Ichki cho‘ntakli astarsiz qulay bichim"
+            }
+        ];
+
+        const OUTFIT_SETS = [
+            {
+                id: "SET-01",
+                title: { uz: "“Monolith Evening” Komplekti", ru: "Комплект «Monolith Evening»", en: "“Monolith Evening” Set" },
+                subtitle: { uz: "Kostyum + Poplin ko‘ylak + Charm Derby", ru: "Костюм + Рубашка поплин + Дерби", en: "Tailored Suit + Poplin Shirt + Leather Derby" },
+                productIds: [104, 102, 105],
+                bundleDiscountPct: 12,
+                img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: "SET-02",
+                title: { uz: "“Urban Minimal” Komplekti", ru: "Комплект «Urban Minimal»", en: "“Urban Minimal” Set" },
+                subtitle: { uz: "Boxy futbolka + Pleated shim + Charm aksessuar", ru: "Футболка Boxy + Брюки + Аксессуар", en: "Boxy Tee + Pleated Trouser + Leather Set" },
+                productIds: [101, 103, 107],
+                bundleDiscountPct: 10,
+                img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: "SET-03",
+                title: { uz: "“Executive Smart” Komplekti", ru: "Комплект «Executive Smart»", en: "“Executive Smart” Set" },
+                subtitle: { uz: "Wool Overshirt + Poplin ko‘ylak + Chronograph soat", ru: "Блейзер + Рубашка + Хронограф", en: "Wool Overshirt + Dress Shirt + Chronograph" },
+                productIds: [108, 102, 106],
+                bundleDiscountPct: 10,
+                img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        const INITIAL_REVIEWS = [
+            {
+                id: 1,
+                productId: 104,
+                author: "Temur M.",
+                rating: 5,
+                comment: "Kostyumning yelkasi va tushishi juda aniq. To‘q ko‘k rangi ofis va rasmiy kechalarga mukammal mos keladi.",
+                photo: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                productId: 101,
+                author: "Sardor K.",
+                rating: 5,
+                comment: "Futbolka matosi og‘ir va zich, yuvilgandan keyin ham shaklini yo‘qotmadi.",
+                photo: ""
+            },
+            {
+                id: 3,
+                productId: 106,
+                author: "Jasur A.",
+                rating: 5,
+                comment: "Soat korpusi va siferblati juda minimalist, qo‘lda yengil va qulay o‘tiradi.",
+                photo: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        const INITIAL_ORDERS = [
+            {
+                id: "AN-2041",
+                date: "2026-11-24",
+                customer: "Javohir Rustamov",
+                phone: "+998 90 987 65 43",
+                city: "Toshkent sh.",
+                address: "Shota Rustaveli ko‘chasi, 45-uy",
+                deliveryMethod: "Kuryer (Eshikkacha)",
+                items: [{ title: "Poplin Klassik Ko‘ylak", size: "L", color: "Crisp White", qty: 1, price: 380000 }],
+                total: 415000,
+                status: "Yetkazildi"
+            }
+        ];
+
+        /* =====================================================================
+           4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+           ===================================================================== */
+        let lang = localStorage.getItem("noir_lang") || "uz";
+        let products = JSON.parse(localStorage.getItem("noir_products")) || INITIAL_PRODUCTS;
+        let cart = JSON.parse(localStorage.getItem("noir_cart")) || [];
+        let wishlist = JSON.parse(localStorage.getItem("noir_wishlist")) || [104];
+        let reviews = JSON.parse(localStorage.getItem("noir_reviews")) || INITIAL_REVIEWS;
+        let orders = JSON.parse(localStorage.getItem("noir_orders")) || INITIAL_ORDERS;
+
+        let activeCategory = "all";
+        let activeSearch = "";
+        let activeSort = "featured";
+        let cardSelectionState = {}; // { [productId]: { colorIdx, size } }
+        let salesChartInstance = null;
+
+        function persistAll() {
+            localStorage.setItem("noir_lang", lang);
+            localStorage.setItem("noir_products", JSON.stringify(products));
+            localStorage.setItem("noir_cart", JSON.stringify(cart));
+            localStorage.setItem("noir_wishlist", JSON.stringify(wishlist));
+            localStorage.setItem("noir_reviews", JSON.stringify(reviews));
+            localStorage.setItem("noir_orders", JSON.stringify(orders));
+        }
+
+        function formatUZS(val) {
+            return Math.round(Number(val) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+        }
+
+        function getDiscountPct(p) {
+            if (p.oldPrice && Number(p.oldPrice) > Number(p.price)) {
+                return Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+            }
+            return 0;
+        }
+
+        function showToast(msg) {
+            const $t = $(`
+                <div class="toast align-items-center text-bg-dark border-0 rounded-3 shadow mb-2" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body small fw-medium">${msg}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `);
+            $("#noirToastContainer").append($t);
+            const toast = new bootstrap.Toast($t[0], { delay: 2600 });
+            toast.show();
+            $t.on("hidden.bs.toast", function () { $(this).remove(); });
+        }
+
+        function ensureSelection(p) {
+            if (!cardSelectionState[p.id]) {
+                cardSelectionState[p.id] = {
+                    colorIdx: 0,
+                    size: (p.sizes && p.sizes[0]) || "L"
+                };
+            }
+            return cardSelectionState[p.id];
+        }
+
+        /* =====================================================================
+           5. LANGUAGE SWITCHER
+           ===================================================================== */
+        function setLanguage(newLang) {
+            lang = newLang;
+            persistAll();
+            $("#activeLangText").text(newLang === "uz" ? "O‘Z" : newLang.toUpperCase());
+
+            $("[data-i18n]").each(function () {
+                const key = $(this).data("i18n");
+                if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
+                    $(this).text(TRANSLATIONS[lang][key]);
+                }
+            });
+
+            $("[data-i18n-placeholder]").each(function () {
+                const key = $(this).data("i18n-placeholder");
+                if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
+                    $(this).attr("placeholder", TRANSLATIONS[lang][key]);
+                }
+            });
+
+            renderProductsGrid();
+            renderOutfitsGrid();
+            renderCartDrawer();
+            renderWishlistDrawer();
+            renderAccountOrders();
+        }
+
+        /* =====================================================================
+           6. CATALOG FILTERING, SORTING & 3D TILT CARDS
+           ===================================================================== */
+        function getFilteredSortedProducts() {
+            const q = activeSearch.trim().toLowerCase();
+            let list = products.filter(p => {
+                const disc = getDiscountPct(p);
+                const catMatch =
+                    activeCategory === "all" ||
+                    (activeCategory === "sale" && disc > 0) ||
+                    p.category === activeCategory;
+
+                const titleStr = ((p.title && (p.title[lang] || p.title.uz)) || "").toLowerCase();
+                const brandStr = (p.brand || "").toLowerCase();
+                const skuStr = (p.sku || "").toLowerCase();
+                const searchMatch = !q || titleStr.includes(q) || brandStr.includes(q) || skuStr.includes(q);
+                return catMatch && searchMatch;
+            });
+
+            if (activeSort === "price_asc") list.sort((a, b) => a.price - b.price);
+            else if (activeSort === "price_desc") list.sort((a, b) => b.price - a.price);
+            else if (activeSort === "rating") list.sort((a, b) => b.rating - a.rating);
+            else if (activeSort === "discount") list.sort((a, b) => getDiscountPct(b) - getDiscountPct(a));
+            return list;
+        }
+
+        function renderProductsGrid() {
+            const list = getFilteredSortedProducts();
+            const countText = lang === "ru" ? `${list.length} товаров` : (lang === "en" ? `${list.length} items` : `${list.length} ta mahsulot`);
+            $("#catalogCountLabel").text(countText);
+
+            if (!list.length) {
+                $("#productsGrid").html(`
+                    <div class="col-12 text-center py-5">
+                        <div class="p-5 border rounded-4" style="background-color: var(--cool-gray-bg);">
+                            <p class="fw-bold mb-2">Mos mahsulot topilmadi</p>
+                            <button type="button" class="btn btn-noir-primary btn-sm" onclick="resetCatalogFilters();">Barcha mahsulotlarni ko‘rsatish</button>
+                        </div>
+                    </div>
+                `);
+                return;
+            }
+
+            let html = "";
+            list.forEach(p => {
+                const sel = ensureSelection(p);
+                const activeColor = p.colors[sel.colorIdx] || p.colors[0];
+                const title = (p.title && (p.title[lang] || p.title.uz)) || "Garment";
+                const disc = getDiscountPct(p);
+                const isFav = wishlist.includes(p.id);
+                const inStock = Number(p.stock) > 0;
+                const fallbackImg = makeFashionFallback(`${p.sku} • ${title}`, activeColor.hex, "#F4F5F7");
+
+                const swatchesHtml = (p.colors || []).map((c, idx) => `
+                    <button type="button"
+                        class="color-swatch ${idx === sel.colorIdx ? "active" : ""}"
+                        style="background-color: ${c.hex};"
+                        title="${c.name}"
+                        onclick="event.stopPropagation(); selectCardColor(${p.id}, ${idx});">
+                    </button>
+                `).join("");
+
+                const sizesHtml = (p.sizes || []).map(sz => `
+                    <button type="button"
+                        class="size-chip ${sz === sel.size ? "active" : ""}"
+                        onclick="event.stopPropagation(); selectCardSize(${p.id}, '${sz}');">
+                        ${sz}
+                    </button>
+                `).join("");
+
+                html += `
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="product-card-3d" data-tilt-card="true">
+                            ${disc > 0 ? `<span class="badge-sale">-${disc}%</span>` : ""}
+                            <button type="button" class="btn-fav-float ${isFav ? "active" : ""}" onclick="event.stopPropagation(); toggleWishlist(${p.id});" aria-label="Wishlist">
+                                <i class="bi ${isFav ? "bi-heart-fill" : "bi-heart"}"></i>
+                            </button>
+                            <div class="product-media-wrap" onclick="openProductDetailModal(${p.id});">
+                                <img src="${activeColor.img}" alt="${title}" onerror="this.onerror=null;this.src='${fallbackImg}';">
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
+                                    <span>${p.brand || "ATELIER NOIR"}</span>
+                                    <span><i class="bi bi-star-fill text-dark me-1"></i>${p.rating || "4.8"}</span>
+                                </div>
+                                <h3 class="h6 fw-bold mb-2" style="cursor:pointer;" onclick="openProductDetailModal(${p.id});">${title}</h3>
+
+                                <div class="d-flex align-items-center gap-1.5 mb-2">${swatchesHtml}</div>
+                                <div class="d-flex flex-wrap gap-1 mb-3">${sizesHtml}</div>
+
+                                <div class="mt-auto pt-2 border-top">
+                                    <div class="d-flex align-items-baseline gap-2 mb-2.5">
+                                        <span class="fw-bold" style="color: var(--deep-navy);">${formatUZS(p.price)}</span>
+                                        ${disc > 0 ? `<small class="text-muted text-decoration-line-through">${formatUZS(p.oldPrice)}</small>` : ""}
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-noir-outline btn-sm px-2.5" onclick="openProductDetailModal(${p.id});" title="${TRANSLATIONS[lang].details_btn}">
+                                            <i class="bi bi-arrows-angle-expand"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-noir-primary btn-sm flex-grow-1" ${!inStock ? "disabled" : ""} onclick="addItemToCart(${p.id}, 1);">
+                                            <i class="bi bi-bag-plus me-1"></i>${inStock ? TRANSLATIONS[lang].add_to_cart : TRANSLATIONS[lang].out_stock}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            $("#productsGrid").html(html);
+            bind3DTiltEffects();
+        }
+
+        function bind3DTiltEffects() {
+            if (window.matchMedia("(max-width: 767.98px)").matches) return;
+            $('[data-tilt-card="true"]').off("mousemove mouseleave").on("mousemove", function (e) {
+                const rect = this.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const rotateY = x * 8;
+                const rotateX = -y * 8;
+                this.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+            }).on("mouseleave", function () {
+                this.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+            });
+        }
+
+        function selectCardColor(productId, colorIdx) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            ensureSelection(p).colorIdx = colorIdx;
+            renderProductsGrid();
+        }
+
+        function selectCardSize(productId, size) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            ensureSelection(p).size = size;
+            renderProductsGrid();
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            $(".cat-pill").removeClass("active");
+            $(`.cat-pill[data-cat="${cat}"]`).addClass("active");
+            renderProductsGrid();
+        }
+
+        function resetCatalogFilters() {
+            activeCategory = "all";
+            activeSearch = "";
+            activeSort = "featured";
+            $("#navbarSearchInput").val("");
+            $("#sortSelect").val("featured");
+            $(".cat-pill").removeClass("active");
+            $('.cat-pill[data-cat="all"]').addClass("active");
+            renderProductsGrid();
+        }
+
+        /* =====================================================================
+           7. OUTFIT COMBINATIONS ("TAYYOR KOMPLEKTLAR")
+           ===================================================================== */
+        function renderOutfitsGrid() {
+            let html = "";
+            OUTFIT_SETS.forEach(set => {
+                const setItems = set.productIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+                const rawSum = setItems.reduce((s, p) => s + Number(p.price), 0);
+                const bundlePrice = Math.round(rawSum * (1 - set.bundleDiscountPct / 100));
+                const title = set.title[lang] || set.title.uz;
+                const sub = set.subtitle[lang] || set.subtitle.uz;
+                const fallback = makeFashionFallback(title, "#0F1E36", "#E2E5EA");
+
+                const chips = setItems.map(p => `<span class="badge bg-light text-dark border fw-normal">${p.title[lang] || p.title.uz}</span>`).join(" ");
+
+                html += `
+                    <div class="col-lg-4">
+                        <div class="outfit-card">
+                            <div style="height: 250px; overflow: hidden; background-color: var(--cool-gray-bg);">
+                                <img src="${set.img}" alt="${title}" style="width:100%; height:100%; object-fit:cover; object-position:center 20%;" onerror="this.onerror=null;this.src='${fallback}';">
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge" style="background-color: var(--deep-navy);">-${set.bundleDiscountPct}% KOMPLEKT</span>
+                                    <small class="text-muted">${setItems.length} items</small>
+                                </div>
+                                <h3 class="h5 fw-bold mb-1">${title}</h3>
+                                <p class="small text-muted mb-3">${sub}</p>
+                                <div class="d-flex flex-wrap gap-1 mb-3">${chips}</div>
+                                <div class="mt-auto pt-3 border-top">
+                                    <div class="d-flex align-items-baseline gap-2 mb-3">
+                                        <span class="fw-bold fs-5" style="color: var(--deep-navy);">${formatUZS(bundlePrice)}</span>
+                                        <small class="text-muted text-decoration-line-through">${formatUZS(rawSum)}</small>
+                                    </div>
+                                    <button type="button" class="btn btn-noir-primary w-100 py-2" onclick="addOutfitSetToCart('${set.id}');">
+                                        <i class="bi bi-layers me-1"></i>${TRANSLATIONS[lang].add_outfit_btn}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            $("#outfitsGrid").html(html);
+        }
+
+        function addOutfitSetToCart(setId) {
+            const set = OUTFIT_SETS.find(o => o.id === setId);
+            if (!set) return;
+            let addedCount = 0;
+            set.productIds.forEach(pid => {
+                const prod = products.find(p => p.id === pid);
+                if (prod && prod.stock > 0) {
+                    addItemToCart(pid, 1, true);
+                    addedCount++;
+                }
+            });
+            if (addedCount > 0) {
+                showToast(`${set.title[lang] || set.title.uz} savatchaga qo‘shildi (${addedCount} ta mahsulot)`);
+                bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("cartDrawer")).show();
+            }
+        }
+
+        /* =====================================================================
+           8. PRODUCT DETAIL MODAL: SIZE GUIDE, CARE & REVIEW PHOTO UPLOAD
+           ===================================================================== */
+        let pendingReviewPhotoDataUrl = "";
+
+        function openProductDetailModal(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            pendingReviewPhotoDataUrl = "";
+            const sel = ensureSelection(p);
+            const activeColor = p.colors[sel.colorIdx] || p.colors[0];
+            const title = (p.title && (p.title[lang] || p.title.uz)) || "Garment";
+            const disc = getDiscountPct(p);
+            const fallbackImg = makeFashionFallback(title, activeColor.hex, "#F4F5F7");
+            const prodReviews = reviews.filter(r => r.productId === p.id);
+
+            const reviewsHtml = prodReviews.length
+                ? prodReviews.map(r => `
+                    <div class="p-3 border rounded-3 mb-2 bg-white">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <strong>${r.author}</strong>
+                            <span>${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                        </div>
+                        <p class="small text-muted mb-2">${r.comment}</p>
+                        ${r.photo ? `<img src="${r.photo}" alt="Review photo" style="width:88px; height:88px; object-fit:cover; border-radius:8px; border:1px solid #E2E5EA;">` : ""}
+                    </div>
+                `).join("")
+                : `<p class="small text-muted">Ushbu mahsulot uchun hali sharh qoldirilmagan.</p>`;
+
+            $("#detailModalTitle").text(`${title} • ${p.sku}`);
+            $("#productDetailBody").html(`
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <div class="rounded-3 overflow-hidden border" style="background-color: var(--cool-gray-bg);">
+                            <img src="${activeColor.img}" alt="${title}" class="w-100" style="aspect-ratio:4/5; object-fit:cover; object-position:center 18%;" onerror="this.onerror=null;this.src='${fallbackImg}';">
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge" style="background-color: var(--deep-navy);">${p.brand}</span>
+                            <span class="small fw-semibold ${p.stock > 0 ? "text-success" : "text-danger"}">${p.stock > 0 ? `${TRANSLATIONS[lang].in_stock} (${p.stock})` : TRANSLATIONS[lang].out_stock}</span>
+                        </div>
+                        <h3 class="h4 fw-extrabold mb-2">${title}</h3>
+                        <div class="d-flex align-items-baseline gap-2 mb-3">
+                            <span class="fs-4 fw-bold" style="color: var(--deep-navy);">${formatUZS(p.price)}</span>
+                            ${disc > 0 ? `<span class="text-muted text-decoration-line-through">${formatUZS(p.oldPrice)}</span><span class="badge bg-dark">-${disc}%</span>` : ""}
+                        </div>
+
+                        <p class="small p-3 rounded-3 border mb-3" style="background-color: var(--cool-gray-bg);">
+                            <strong>Tarkib va parvarish:</strong> ${p.fabric || "Tabiiy mato • Ehtiyotkorlik bilan parvarishlang"}
+                        </p>
+
+                        <!-- Size Guide Table -->
+                        <h6 class="fw-bold small text-uppercase mb-2" style="letter-spacing:0.06em;">Size Guide (O‘lcham jadvali — sm)</h6>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-bordered table-sm small text-center mb-0">
+                                <thead class="table-light">
+                                    <tr><th>O‘lcham</th><th>Ko‘krak</th><th>Bel</th><th>Yelka</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>S</strong></td><td>92–96</td><td>76–80</td><td>44</td></tr>
+                                    <tr><td><strong>M</strong></td><td>97–102</td><td>81–86</td><td>46</td></tr>
+                                    <tr><td><strong>L</strong></td><td>103–108</td><td>87–92</td><td>48</td></tr>
+                                    <tr><td><strong>XL</strong></td><td>109–114</td><td>93–98</td><td>50</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button type="button" class="btn btn-noir-primary w-100 py-2.5 mb-4" ${p.stock <= 0 ? "disabled" : ""} onclick="addItemToCart(${p.id}, 1); bootstrap.Modal.getInstance(document.getElementById('productDetailModal')).hide();">
+                            <i class="bi bi-bag-plus me-1"></i>${TRANSLATIONS[lang].add_to_cart} (${sel.size} • ${activeColor.name})
+                        </button>
+
+                        <!-- User Review Submission with FileReader Photo -->
+                        <div class="p-3 rounded-3 border" style="background-color: var(--cool-gray-bg);">
+                            <h6 class="fw-bold small mb-2">Sharh qoldirish</h6>
+                            <form id="productReviewForm" onsubmit="submitProductReview(event, ${p.id});">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-7">
+                                        <input type="text" id="revAuthorInput" class="form-control form-control-sm" placeholder="Ismingiz *" required>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <select id="revRatingInput" class="form-select form-select-sm">
+                                            <option value="5">★★★★★ (5)</option>
+                                            <option value="4">★★★★☆ (4)</option>
+                                            <option value="3">★★★☆☆ (3)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <textarea id="revCommentInput" class="form-control form-control-sm mb-2" rows="2" placeholder="Mahsulot haqida fikringiz *" required></textarea>
+                                <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                                    <input type="file" id="revPhotoFile" class="form-control form-control-sm" style="max-width:240px;" accept="image/*" onchange="handleReviewPhotoChange(this);">
+                                    <button type="submit" class="btn btn-noir-primary btn-sm px-3">Sharh yuborish</button>
+                                </div>
+                                <div id="revPhotoPreviewBox" class="mt-2"></div>
+                            </form>
+                        </div>
+
+                        <div class="mt-3">
+                            <h6 class="fw-bold small mb-2">Sharhlar (${prodReviews.length})</h6>
+                            ${reviewsHtml}
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("productDetailModal")).show();
+        }
+
+        function handleReviewPhotoChange(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                pendingReviewPhotoDataUrl = evt.target.result;
+                $("#revPhotoPreviewBox").html(`<img src="${pendingReviewPhotoDataUrl}" alt="Preview" style="width:68px; height:68px; object-fit:cover; border-radius:8px; border:1px solid #ccc;">`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitProductReview(e, productId) {
+            e.preventDefault();
+            const author = $("#revAuthorInput").val().trim();
+            const rating = parseInt($("#revRatingInput").val(), 10) || 5;
+            const comment = $("#revCommentInput").val().trim();
+            if (!author || !comment) return;
+
+            reviews.unshift({
+                id: Date.now(),
+                productId,
+                author,
+                rating,
+                comment,
+                photo: pendingReviewPhotoDataUrl || ""
+            });
+            persistAll();
+            renderFeaturedReviews();
+            showToast("Sharhingiz saqlandi!");
+            openProductDetailModal(productId);
+        }
+
+        function renderFeaturedReviews() {
+            const topThree = reviews.slice(0, 3);
+            const html = topThree.map(r => {
+                const p = products.find(item => item.id === r.productId);
+                const pName = p ? (p.title[lang] || p.title.uz) : "ATELIER NOIR";
+                return `
+                    <div class="col-md-4">
+                        <div class="review-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <strong>${r.author}</strong>
+                                    <span class="small">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                                </div>
+                                <div class="small text-muted mb-2" style="font-size:0.76rem;">${pName}</div>
+                                <p class="small mb-3">“${r.comment}”</p>
+                            </div>
+                            ${r.photo ? `<img src="${r.photo}" alt="Customer upload" style="width:100%; height:140px; object-fit:cover; border-radius:8px;">` : ""}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            $("#featuredReviewsRow").html(html);
+        }
+
+        /* =====================================================================
+           9. WISHLIST, CART DRAWER & AUTOMATIC SHIPPING CALCULATION
+           ===================================================================== */
+        function toggleWishlist(productId) {
+            const idx = wishlist.indexOf(productId);
+            if (idx === -1) {
+                wishlist.push(productId);
+                showToast("Sevimlilarga qo‘shildi");
+            } else {
+                wishlist.splice(idx, 1);
+                showToast("Sevimlilardan olib tashlandi");
+            }
+            persistAll();
+            updateBadges();
+            renderProductsGrid();
+            renderWishlistDrawer();
+        }
+
+        function renderWishlistDrawer() {
+            updateBadges();
+            if (!wishlist.length) {
+                $("#wishlistItemsList").html(`<p class="text-muted small text-center py-4">Sevimli mahsulotlar hozircha yo‘q.</p>`);
+                return;
+            }
+            const html = wishlist.map(id => {
+                const p = products.find(item => item.id === id);
+                if (!p) return "";
+                const title = p.title[lang] || p.title.uz;
+                const img = p.colors[0].img;
+                const fb = makeFashionFallback(title, p.colors[0].hex, "#F4F5F7");
+                return `
+                    <div class="d-flex gap-3 p-2.5 border rounded-3 mb-2 align-items-center">
+                        <img src="${img}" alt="${title}" style="width:56px; height:70px; object-fit:cover; border-radius:6px;" onerror="this.onerror=null;this.src='${fb}';">
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-bold small text-truncate">${title}</div>
+                            <div class="small fw-semibold mb-1.5" style="color:var(--deep-navy);">${formatUZS(p.price)}</div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-noir-primary btn-sm py-0.5 px-2.5" style="font-size:0.75rem;" onclick="addItemToCart(${p.id}, 1);">${TRANSLATIONS[lang].add_to_cart}</button>
+                                <button type="button" class="btn btn-noir-outline btn-sm py-0.5 px-2" style="font-size:0.75rem;" onclick="toggleWishlist(${p.id});"><i class="bi bi-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            $("#wishlistItemsList").html(html);
+        }
+
+        function addItemToCart(productId, qty = 1, silent = false) {
+            const p = products.find(item => item.id === productId);
+            if (!p || p.stock <= 0) return;
+
+            const sel = ensureSelection(p);
+            const activeColor = p.colors[sel.colorIdx] || p.colors[0];
+            const key = `${p.id}_${activeColor.name}_${sel.size}`;
+
+            const existing = cart.find(c => c.key === key);
+            if (existing) {
+                existing.qty = Math.min(p.stock, existing.qty + qty);
+            } else {
+                cart.push({
+                    key,
+                    productId: p.id,
+                    title: p.title,
+                    sku: p.sku,
+                    colorName: activeColor.name,
+                    img: activeColor.img,
+                    size: sel.size,
+                    price: Number(p.price),
+                    qty: Math.min(p.stock, qty)
+                });
+            }
+
+            persistAll();
+            renderCartDrawer();
+            if (!silent) {
+                showToast(`${p.title[lang] || p.title.uz} (${sel.size}) savatchaga qo‘shildi`);
+            }
+        }
+
+        function changeCartQty(key, delta) {
+            const idx = cart.findIndex(c => c.key === key);
+            if (idx === -1) return;
+            const item = cart[idx];
+            const prod = products.find(p => p.id === item.productId);
+            const maxStock = prod ? prod.stock : 99;
+            const nextQty = item.qty + delta;
+            if (nextQty <= 0) cart.splice(idx, 1);
+            else item.qty = Math.min(maxStock, nextQty);
+            persistAll();
+            renderCartDrawer();
+        }
+
+        function removeCartItem(key) {
+            cart = cart.filter(c => c.key !== key);
+            persistAll();
+            renderCartDrawer();
+        }
+
+        function computeCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+            const shipping = subtotal === 0 ? 0 : (subtotal >= 500000 ? 0 : 35000);
+            return { subtotal, shipping, total: subtotal + shipping };
+        }
+
+        function updateBadges() {
+            const totalQty = cart.reduce((sum, item) => sum + Number(item.qty), 0);
+            $(".cart-badge-count").text(totalQty);
+            $("#drawerCartCount").text(totalQty);
+            $(".wishlist-badge-count").text(wishlist.length);
+        }
+
+        function renderCartDrawer() {
+            updateBadges();
+            const totals = computeCartTotals();
+
+            if (!cart.length) {
+                $("#cartItemsList").html(`
+                    <div class="text-center py-5 text-muted small">
+                        <i class="bi bi-bag fs-2 d-block mb-2 opacity-50"></i>
+                        Savatcha hozircha bo‘sh.
+                    </div>
+                `);
+                $("#cartSummaryBlock").addClass("d-none");
+                return;
+            }
+
+            $("#cartSummaryBlock").removeClass("d-none");
+            const html = cart.map(item => {
+                const title = (item.title && (item.title[lang] || item.title.uz)) || "Garment";
+                const fb = makeFashionFallback(title, "#0F1E36", "#F4F5F7");
+                return `
+                    <div class="d-flex gap-3 p-2.5 border rounded-3 mb-2 align-items-center bg-white">
+                        <img src="${item.img}" alt="${title}" style="width:58px; height:72px; object-fit:cover; border-radius:6px;" onerror="this.onerror=null;this.src='${fb}';">
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-bold small text-truncate">${title}</div>
+                            <div class="text-muted" style="font-size:0.74rem;">${item.size} • ${item.colorName}</div>
+                            <div class="small fw-semibold mt-0.5" style="color:var(--deep-navy);">${formatUZS(item.price * item.qty)}</div>
+                            <div class="d-flex align-items-center gap-2 mt-1.5">
+                                <button type="button" class="btn btn-noir-outline py-0 px-2 small" onclick="changeCartQty('${item.key}', -1);">-</button>
+                                <span class="small fw-bold">${item.qty}</span>
+                                <button type="button" class="btn btn-noir-outline py-0 px-2 small" onclick="changeCartQty('${item.key}', 1);">+</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-link text-danger p-1" onclick="removeCartItem('${item.key}');" title="O‘chirish">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            $("#cartItemsList").html(html);
+            $("#cartSubtotalVal").text(formatUZS(totals.subtotal));
+            $("#cartShippingVal").text(totals.shipping === 0 ? "BEPUL" : formatUZS(totals.shipping));
+            $("#cartTotalVal").text(formatUZS(totals.total));
+            $("#chkTotalDisplay").text(formatUZS(totals.total));
+        }
+
+        /* =====================================================================
+           10. CHECKOUT & TELEGRAM BOT API SIMULATION
+           ===================================================================== */
+        function openCheckoutModal() {
+            const drawer = bootstrap.Offcanvas.getInstance(document.getElementById("cartDrawer"));
+            if (drawer) drawer.hide();
+            $("#orderReceiptPreview").addClass("d-none");
+            $("#checkoutModalFooter").removeClass("d-none");
+            $("#chkTotalDisplay").text(formatUZS(computeCartTotals().total));
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("checkoutModal")).show();
+        }
+
+        $("#noirCheckoutForm").on("submit", async function (e) {
+            e.preventDefault();
+            if (!cart.length) return;
+
+            const $btn = $("#confirmOrderBtn");
+            $btn.prop("disabled", true).text("...");
+
+            const totals = computeCartTotals();
+            const orderId = "AN-" + Math.floor(2100 + Math.random() * 7800);
+            const dateStr = new Date().toISOString().slice(0, 10);
+
+            const orderItemsSnapshot = cart.map(item => {
+                const prod = products.find(p => p.id === item.productId);
+                if (prod) prod.stock = Math.max(0, Number(prod.stock) - Number(item.qty));
+                return {
+                    title: item.title.uz || item.title,
+                    size: item.size,
+                    color: item.colorName,
+                    qty: item.qty,
+                    price: item.price
+                };
+            });
+
+            const record = {
+                id: orderId,
+                date: dateStr,
+                customer: $("#chkName").val().trim(),
+                phone: $("#chkPhone").val().trim(),
+                city: $("#chkCity").val().trim(),
+                address: $("#chkAddress").val().trim(),
+                deliveryMethod: $("#chkDeliveryMethod").val(),
+                items: orderItemsSnapshot,
+                total: totals.total,
+                status: "Yangi"
+            };
+
+            const tgToken = $("#chkTgToken").val().trim();
+            const tgChatId = $("#chkTgChatId").val().trim();
+
+            let receiptText = `ATELIER NOIR — BUYURTMA #${record.id}\n`;
+            receiptText += `Sana: ${record.date}\n`;
+            receiptText += `Mijoz: ${record.customer} (${record.phone})\n`;
+            receiptText += `Manzil: ${record.city}, ${record.address}\n`;
+            receiptText += `Yetkazish: ${record.deliveryMethod} (${totals.shipping === 0 ? "BEPUL" : formatUZS(totals.shipping)})\n`;
+            receiptText += `Mahsulotlar:\n`;
+            record.items.forEach(it => {
+                receiptText += `  • ${it.title} [${it.size}, ${it.color}] x${it.qty} = ${formatUZS(it.price * it.qty)}\n`;
+            });
+            receiptText += `JAMI: ${formatUZS(record.total)}\n`;
+
+            if (tgToken && tgChatId) {
+                try {
+                    await fetch(`https://api.telegram.org/bot${encodeURIComponent(tgToken)}/sendMessage`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ chat_id: tgChatId, text: receiptText })
+                    });
+                    receiptText += `Telegram API: Yuborildi`;
+                } catch (_err) {
+                    receiptText += `Telegram API: Simulyatsiya (tarmoq/CORS cheklovi bo‘lsa backend proxy ishlating)`;
+                }
+            } else {
+                receiptText += `Telegram API: Lokal simulyatsiya rejimi`;
+            }
+
+            orders.unshift(record);
+            cart = [];
+            persistAll();
+            renderCartDrawer();
+            renderProductsGrid();
+            renderAccountOrders();
+
+            $("#orderReceiptText").text(receiptText);
+            $("#orderReceiptPreview").removeClass("d-none");
+            $("#checkoutModalFooter").addClass("d-none");
+            $btn.prop("disabled", false).text(TRANSLATIONS[lang].confirm_order);
+            showToast(`Buyurtma ${orderId} rasmiylashtirildi`);
+        });
+
+        /* =====================================================================
+           11. ACCOUNT ORDERS & ADMIN DASHBOARD (CHART.JS, INVENTORY, ORDERS)
+           ===================================================================== */
+        function renderAccountOrders() {
+            if (!orders.length) {
+                $("#accountOrdersContainer").html(`<p class="text-muted small">Hozircha buyurtmalar yo‘q.</p>`);
+                return;
+            }
+            const html = orders.map(o => {
+                const itemsStr = (o.items || []).map(i => `${i.title} (${i.size}) x${i.qty}`).join(", ");
+                return `
+                    <div class="p-3 border rounded-3 mb-2 bg-white">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong>#${o.id} <span class="text-muted fw-normal small">• ${o.date}</span></strong>
+                            <span class="badge" style="background-color: var(--deep-navy);">${o.status}</span>
+                        </div>
+                        <div class="small text-muted mb-1">${itemsStr}</div>
+                        <div class="d-flex justify-content-between small">
+                            <span class="text-muted">${o.city}, ${o.address}</span>
+                            <strong style="color:var(--deep-navy);">${formatUZS(o.total)}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            $("#accountOrdersContainer").html(html);
+        }
+
+        function openAdminDashboard() {
+            const baseSales = 18450000;
+            const liveSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+            $("#adminStatRevenue").text(formatUZS(baseSales + liveSales));
+            $("#adminStatOrders").text(orders.length);
+            $("#adminStatProducts").text(products.length);
+
+            renderAdminProductRows();
+            renderAdminOrderRows();
+            renderSalesChart();
+        }
+
+        function renderSalesChart() {
+            const canvas = document.getElementById("noirSalesChart");
+            if (!canvas || typeof Chart === "undefined") return;
+            if (salesChartInstance) salesChartInstance.destroy();
+
+            salesChartInstance = new Chart(canvas, {
+                type: "bar",
+                data: {
+                    labels: ["Dush", "Sesh", "Chor", "Pay", "Jum", "Shan", "Yak"],
+                    datasets: [{
+                        label: "Savdo (ming so‘m)",
+                        data: [2450, 3100, 2890, 4120, 4850, 5600, 3940],
+                        backgroundColor: "#0F1E36",
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderAdminProductRows() {
+            const html = products.map(p => `
+                <tr>
+                    <td class="fw-semibold text-muted">${p.sku}</td>
+                    <td class="fw-bold">${p.title.uz || p.title}</td>
+                    <td>${p.category}</td>
+                    <td>${formatUZS(p.price)}</td>
+                    <td>
+                        <div class="d-inline-flex align-items-center gap-1">
+                            <button type="button" class="btn btn-noir-outline py-0 px-1.5" onclick="adjustAdminStock(${p.id}, -1);">-</button>
+                            <span class="fw-bold px-1">${p.stock}</span>
+                            <button type="button" class="btn btn-noir-outline py-0 px-1.5" onclick="adjustAdminStock(${p.id}, 1);">+</button>
+                        </div>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteAdminProduct(${p.id});">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+            $("#adminProductsTbody").html(html);
+        }
+
+        function adjustAdminStock(id, delta) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            p.stock = Math.max(0, Number(p.stock) + delta);
+            persistAll();
+            renderAdminProductRows();
+            renderProductsGrid();
+        }
+
+        function deleteAdminProduct(id) {
+            products = products.filter(p => p.id !== id);
+            wishlist = wishlist.filter(w => w !== id);
+            persistAll();
+            renderAdminProductRows();
+            renderProductsGrid();
+            $("#adminStatProducts").text(products.length);
+            showToast("Mahsulot o‘chirildi");
+        }
+
+        $("#adminAddProductForm").on("submit", function (e) {
+            e.preventDefault();
+            const titleVal = $("#admProdTitle").val().trim();
+            const catVal = $("#admProdCat").val();
+            const skuVal = $("#admProdSku").val().trim().toUpperCase();
+            const priceVal = parseInt($("#admProdPrice").val(), 10) || 150000;
+            const oldPriceVal = parseInt($("#admProdOldPrice").val(), 10) || 0;
+            const stockVal = parseInt($("#admProdStock").val(), 10) || 0;
+            const imgUrl = $("#admProdImg").val().trim() || makeFashionFallback(titleVal, "#0F1E36", "#F4F5F7");
+
+            const newItem = {
+                id: Date.now(),
+                sku: skuVal,
+                category: catVal,
+                brand: "ATELIER NOIR",
+                title: { uz: titleVal, ru: titleVal, en: titleVal },
+                price: priceVal,
+                oldPrice: oldPriceVal,
+                rating: 4.9,
+                stock: stockVal,
+                sizes: ["S", "M", "L", "XL"],
+                colors: [{ name: "Noir Black", hex: "#0B0D12", img: imgUrl }],
+                fabric: "ATELIER NOIR • Tanlangan mato"
+            };
+
+            products.unshift(newItem);
+            persistAll();
+            this.reset();
+            renderAdminProductRows();
+            renderProductsGrid();
+            $("#adminStatProducts").text(products.length);
+            showToast(`"${titleVal}" katalogga qo‘shildi`);
+        });
+
+        function renderAdminOrderRows() {
+            if (!orders.length) {
+                $("#adminOrdersList").html(`<p class="text-muted small">Buyurtmalar yo‘q.</p>`);
+                return;
+            }
+            const statuses = ["Yangi", "Tayyorlanmoqda", "Yetkazilmoqda", "Yetkazildi"];
+            const html = orders.map(o => `
+                <div class="d-flex flex-wrap justify-content-between align-items-center p-3 border rounded-3 mb-2 gap-2">
+                    <div>
+                        <strong>#${o.id}</strong> • <span class="small">${o.customer} (${o.phone})</span>
+                        <div class="small text-muted">${formatUZS(o.total)} • ${o.city}</div>
+                    </div>
+                    <select class="form-select form-select-sm" style="width: 190px;" onchange="updateAdminOrderStatus('${o.id}', this.value);">
+                        ${statuses.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                    </select>
+                </div>
+            `).join("");
+            $("#adminOrdersList").html(html);
+        }
+
+        function updateAdminOrderStatus(orderId, newStatus) {
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = newStatus;
+            persistAll();
+            renderAccountOrders();
+            showToast(`Buyurtma #${orderId} holati: ${newStatus}`);
+        }
+
+        /* =====================================================================
+           12. SCROLL PARALLAX, REVEAL OBSERVER & INITIALIZATION
+           ===================================================================== */
+        $(window).on("scroll", function () {
+            const scrolled = window.scrollY || 0;
+            const offset = Math.min(60, scrolled * 0.14);
+            document.documentElement.style.setProperty("--parallax-y", `${offset}px`);
+        });
+
+        $(window).on("load", function () {
+            setTimeout(function () {
+                $("#atelierPreloader").addClass("loaded");
+            }, 320);
+        });
+
+        $(function () {
+            $(".cat-pill").on("click", function () {
+                selectCategory($(this).data("cat"));
+            });
+
+            $("#navbarSearchInput").on("input", function () {
+                activeSearch = $(this).val();
+                renderProductsGrid();
+            });
+
+            $("#sortSelect").on("change", function () {
+                activeSort = $(this).val();
+                renderProductsGrid();
+            });
+
+            const io = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll(".reveal-section").forEach(el => io.observe(el));
+
+            setLanguage(lang);
+            renderFeaturedReviews();
+            renderCartDrawer();
+            renderWishlistDrawer();
+            renderAccountOrders();
+        });
+    </script>
+</body>
+</html>
